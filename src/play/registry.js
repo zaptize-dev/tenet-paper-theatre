@@ -3,7 +3,7 @@
 // has just added works without restarting the server.
 export { ELEMENTS } from './elements.js';
 import { inCharacter } from '/tools/paper/kit.mjs';
-const load = async (path, what) => { try { return await import(/* @vite-ignore */ `${path}?t=${Date.now()}`); } catch (e) { throw new Error(`${what} did not load (${path}): ${e.message}`); } };
+const load = async (path, what) => { try { return await import(/* @vite-ignore */ `${path}${path.includes('?') ? '&' : '?'}t=${Date.now()}`); } catch (e) { throw new Error(`${what} did not load (${path}): ${e.message}`); } };
 
 // options are passed to the character's rig(): an outfit, a colour variant ...
 export async function loadRig(id, options) {
@@ -15,10 +15,17 @@ export async function loadRig(id, options) {
 }
 export async function loadSet(id) { return (await load(`/tools/paper/sets/${id}.mjs`, `place "${id}"`)).set; }
 export async function loadFilm(id) {
-  const film = structuredClone((await load(`/universe/films/${id}.mjs`, `film "${id}"`)).film);
+  const proj = new URLSearchParams(location.search).get('project');
+  const filmUrl = proj
+    ? `/api/project-film?project=${encodeURIComponent(proj)}&file=${encodeURIComponent(`${id}.mjs`)}`
+    : `/universe/films/${id}.mjs`;
+  const voiceUrl = proj
+    ? `/api/project-film?project=${encodeURIComponent(proj)}&file=${encodeURIComponent(`${id}.voice.json`)}&t=${Date.now()}`
+    : `/universe/films/${id}.voice.json?${Date.now()}`;
+  const film = structuredClone((await load(filmUrl, `film "${id}"`)).film);
   // if the film has been voiced, keep each line on screen until its voice has finished
   try {
-    const r = await fetch(`/universe/films/${id}.voice.json?${Date.now()}`);
+    const r = await fetch(voiceUrl);
     if (r.ok && (r.headers.get('content-type') ?? '').includes('json')) {
       for (const v of await r.json()) { const b = film.scenes[v.scene]?.beats.find((x) => x.t === v.t && (x.caption ?? x.say) === v.text); if (b) b.for = Math.max(b.for ?? 0, v.dur + 0.5); }
     }

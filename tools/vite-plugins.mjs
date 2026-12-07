@@ -20,6 +20,35 @@ export const filesApi = () => ({
       res.setHeader('cache-control', 'no-cache');
       res.end(readFileSync(file));
     });
+    server.middlewares.use('/api/project-film', (req, res) => {
+      try {
+        const u = new URL(req.url ?? '/', 'http://localhost');
+        const proj = u.searchParams.get('project') || '';
+        const file = u.searchParams.get('file') || '';
+        if (!proj || !file || file.includes('..') || file.includes('/') || file.includes('\\')) {
+          res.statusCode = 400;
+          return res.end('invalid params');
+        }
+        const ext = extname(file).toLowerCase();
+        if (ext !== '.mjs' && ext !== '.json') {
+          res.statusCode = 403;
+          return res.end('unsupported extension');
+        }
+        const base = resolve(proj);
+        const candidates = [resolve(base, file), resolve(base, 'films', file)];
+        const target = candidates.find((c) => c.startsWith(base + sep) && existsSync(c) && statSync(c).isFile());
+        if (!target) {
+          res.statusCode = 404;
+          return res.end('not found');
+        }
+        res.setHeader('content-type', ext === '.mjs' ? 'application/javascript; charset=utf-8' : 'application/json; charset=utf-8');
+        res.setHeader('cache-control', 'no-store');
+        res.end(readFileSync(target));
+      } catch (err) {
+        res.statusCode = 500;
+        res.end(String(err.message || err));
+      }
+    });
     server.middlewares.use('/api/files', (req, res) => {
       const ls = (dir) => (existsSync(dir) ? readdirSync(dir).filter((n) => n.endsWith('.mjs')).map((n) => n.replace(/\.mjs$/, '')).sort() : []);
       res.setHeader('content-type', 'application/json; charset=utf-8');

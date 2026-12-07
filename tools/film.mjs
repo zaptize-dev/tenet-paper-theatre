@@ -1,26 +1,34 @@
 // Films a scene frame by frame (the scene is a function of time, so the result is exact).
-//   node tools/film.mjs <film id> <style> [width] [fps=30] [--ratio 9:16]   ->  out/<id>-<style>.mp4   ("story:<id>" also works)
-// Width defaults to 1280 (720 for 9:16).
+//   node tools/film.mjs <film id> <style> [width] [fps=30] [--ratio 9:16] [--project <dir>]
 import { launchBrowser } from './browser.mjs';
 import { mkdirSync, rmSync, writeFileSync, existsSync, renameSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import os from 'node:os';
+import path from 'node:path';
+
 const argv = process.argv.slice(2);
-const tall = argv.includes('--ratio') && argv[argv.indexOf('--ratio') + 1] === '9:16';
-const [scene = 'little-mermaid', style = 'paper', width = tall ? '720' : '1280', fps = '30'] = argv.filter((a, i) => a !== '--ratio' && argv[i - 1] !== '--ratio');
-const dir = `out/frames-${scene.replace(':', '-')}-${style}`;
+const ratioIdx = argv.indexOf('--ratio');
+const tall = ratioIdx !== -1 && argv[ratioIdx + 1] === '9:16';
+const projIdx = argv.indexOf('--project');
+const projectDir = projIdx !== -1 ? path.resolve(argv[projIdx + 1]) : (process.env.PAPER_PROJECT_DIR ? path.resolve(process.env.PAPER_PROJECT_DIR) : null);
+const pos = argv.filter((a, i) => i !== ratioIdx && i !== ratioIdx + 1 && i !== projIdx && i !== projIdx + 1);
+const [scene = 'little-mermaid', style = 'paper', width = tall ? '720' : '1280', fps = '30'] = pos;
+const filmId = scene.replace('story:', '');
+const dir = path.join(os.tmpdir(), `tenet-paper-frames-${filmId}-${style}-${process.pid}`);
 rmSync(dir, { recursive: true, force: true });
 mkdirSync(dir, { recursive: true });
+const projParam = projectDir ? `&project=${encodeURIComponent(projectDir)}` : '';
+
 const browser = await launchBrowser();
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   page.on('pageerror', (e) => console.log('[pageerror]', e.message));
-  await page.goto(`http://localhost:${process.env.FILM_PORT ?? 5184}/play.html?story=${scene.replace('story:', '')}&style=${style}&film=1&w=${width}${tall ? '&ratio=9:16' : ''}`);
+  await page.goto(`http://localhost:${process.env.FILM_PORT ?? 5184}/play.html?story=${filmId}&style=${style}&film=1&w=${width}${tall ? '&ratio=9:16' : ''}${projParam}`);
   await page.waitForFunction(() => window.play && window.play.ready, null, { timeout: 1200000 });
   const dur = await page.evaluate(() => window.play.duration);
   const n = Math.round(dur * Number(fps));
   const t0 = Date.now();
   for (let i = 0; i < n; i++) {
-    // the dev server reloads the page whenever someone saves a drawing file: wait for it and take the frame again
     let data = null;
     for (let tries = 0; !data; tries++) {
       try { data = await page.evaluate((t) => { window.play.render(t); return document.getElementById('c').toDataURL('image/jpeg', 0.93); }, i / Number(fps)); }
@@ -35,11 +43,15 @@ try {
   }
   console.log(`${n} frames in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
 } finally { await browser.close(); }
-const out = `out/${scene.replace('story:', '')}-${style}${tall ? '-tall' : ''}.mp4`;
+
+const outName = `${filmId}-${style}${tall ? '-tall' : ''}.mp4`;
+const out = projectDir ? path.join(projectDir, outName) : path.resolve('out', outName);
+mkdirSync(path.dirname(out), { recursive: true });
 execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', fps, '-i', `${dir}/%05d.jpg`, '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out]);
 rmSync(dir, { recursive: true, force: true });
+
 // a voiced film gets its narration track
-const voice = `out/${scene.replace('story:', '')}-voice.wav`;
+const voice = projectDir ? path.join(projectDir, `${filmId}-voice.wav`) : path.resolve(`out/${filmId}-voice.wav`);
 if (existsSync(voice)) {
   const silent = out.replace('.mp4', '-silent.mp4');
   renameSync(out, silent);

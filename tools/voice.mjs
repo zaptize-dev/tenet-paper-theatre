@@ -7,10 +7,15 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
-const id = process.argv[2];
+const argv = process.argv.slice(2);
+const projIdx = argv.indexOf('--project');
+const projectDir = projIdx !== -1 ? path.resolve(argv[projIdx + 1]) : (process.env.PAPER_PROJECT_DIR ? path.resolve(process.env.PAPER_PROJECT_DIR) : null);
+const pos = argv.filter((a, i) => i !== projIdx && i !== projIdx + 1);
+const id = pos[0];
 if (!id) {
-  console.error('usage: node tools/voice.mjs <film id>');
+  console.error('usage: node tools/voice.mjs <film id> [--project <dir>]');
   process.exit(1);
 }
 
@@ -20,7 +25,10 @@ if (!existsSync(GEN_TTS)) {
   process.exit(1);
 }
 
-const { film } = await import(`../universe/films/${id}.mjs`);
+const filmFile = projectDir
+  ? (existsSync(path.join(projectDir, `${id}.mjs`)) ? path.join(projectDir, `${id}.mjs`) : path.join(projectDir, 'films', `${id}.mjs`))
+  : path.resolve(`universe/films/${id}.mjs`);
+const { film } = await import(pathToFileURL(filmFile).href);
 
 function resolveVoiceSpec(raw, fallbackVoice = 'Kauã') {
   if (!raw) return { voice: fallbackVoice };
@@ -35,7 +43,7 @@ function resolveVoiceSpec(raw, fallbackVoice = 'Kauã') {
 const NARRATOR = resolveVoiceSpec(film.voices?.narrator, 'Kauã');
 const LANG = film.lang || 'pt';
 
-const tmp = `out/voice-${id}`;
+const tmp = path.join(os.tmpdir(), `tenet-paper-voice-${id}-${process.pid}`);
 rmSync(tmp, { recursive: true, force: true });
 mkdirSync(tmp, { recursive: true });
 
@@ -121,11 +129,14 @@ const filter =
   lines.map((_, i) => `[a${i}]`).join('') +
   `amix=inputs=${lines.length}:normalize=0,apad=whole_dur=${totalDur}[out]`;
 
-mkdirSync('out', { recursive: true });
-execFileSync('ffmpeg', [...args, '-filter_complex', filter, '-map', '[out]', '-t', String(totalDur), `out/${id}-voice.wav`]);
+const outWav = projectDir ? path.join(projectDir, `${id}-voice.wav`) : path.resolve(`out/${id}-voice.wav`);
+const outVoiceJson = projectDir ? path.join(projectDir, `${id}.voice.json`) : path.resolve(`universe/films/${id}.voice.json`);
+mkdirSync(path.dirname(outWav), { recursive: true });
+mkdirSync(path.dirname(outVoiceJson), { recursive: true });
+execFileSync('ffmpeg', [...args, '-filter_complex', filter, '-map', '[out]', '-t', String(totalDur), outWav]);
 
 writeFileSync(
-  `universe/films/${id}.voice.json`,
+  outVoiceJson,
   JSON.stringify(
     lines.map(({ scene, t, dur, text }) => ({ scene, t, dur: Math.round(dur * 100) / 100, text })),
     null,
@@ -133,4 +144,4 @@ writeFileSync(
   ),
 );
 rmSync(tmp, { recursive: true, force: true });
-console.log(`${lines.length} lines (${LANG}), ${totalDur} s -> out/${id}-voice.wav`);
+console.log(`${lines.length} lines (${LANG}), ${totalDur} s -> ${outWav}`);
