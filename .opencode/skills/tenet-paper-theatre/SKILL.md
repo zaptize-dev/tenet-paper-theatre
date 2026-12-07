@@ -73,7 +73,7 @@ Crie `universe/stories/<id>.json` (em português!) e `universe/films/<id>.mjs` s
 node tools/voice.mjs <id>
 ```
 Isso executa `~/.local/bin/gen-tts --lang pt --batch -` em CPU (rápido, sem pausar a GPU do LLM), gera `out/<id>-voice.wav` e salva as durações reais em `universe/films/<id>.voice.json`.
-- Se o comando reportar `overlap:`, ajuste os tempos `t` das falas (ou aumente `duration` da cena) e rode `node tools/voice.mjs <id>` novamente até ficar sem sobreposição.
+- O script **espaça automaticamente qualquer sobreposição (`overlap`) com 0.25s de folga** na mixagem — rode **apenas 1 vez** e siga direto para os stills e para o `film.mjs` (não fique ajustando timestamps em loop).
 
 ### 5. Conferir Stills Antes de Renderizar
 ```bash

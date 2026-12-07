@@ -98,13 +98,20 @@ lines.forEach((l, i) => {
   l.file = wav;
 });
 
-for (let i = 0; i + 1 < lines.length; i++) {
-  if (lines[i].at + lines[i].dur > lines[i + 1].at) {
-    console.warn(
-      `overlap: "${lines[i].text.slice(0, 18)}…" runs ${(lines[i].at + lines[i].dur - lines[i + 1].at).toFixed(1)} s into the next line (scene ${lines[i].scene + 1}, t ${lines[i].t})`,
-    );
+let shiftedCount = 0;
+for (let i = 1; i < lines.length; i++) {
+  const minAt = lines[i - 1].at + lines[i - 1].dur + 0.25;
+  if (lines[i].at < minAt) {
+    lines[i].at = minAt;
+    shiftedCount += 1;
   }
 }
+if (shiftedCount > 0) {
+  console.log(`auto-spaced ${shiftedCount} overlapping line(s) with 0.25s gap (no manual re-run needed)`);
+}
+
+const last = lines[lines.length - 1];
+const totalDur = Math.max(start, Math.ceil((last.at + last.dur + 0.3) * 10) / 10);
 
 const args = ['-v', 'error', '-y'];
 lines.forEach((l) => args.push('-i', l.file));
@@ -112,10 +119,10 @@ const filter =
   lines.map((l, i) => `[${i}]adelay=${Math.round(l.at * 1000)}:all=1[a${i}]`).join(';') +
   ';' +
   lines.map((_, i) => `[a${i}]`).join('') +
-  `amix=inputs=${lines.length}:normalize=0,apad=whole_dur=${start}[out]`;
+  `amix=inputs=${lines.length}:normalize=0,apad=whole_dur=${totalDur}[out]`;
 
 mkdirSync('out', { recursive: true });
-execFileSync('ffmpeg', [...args, '-filter_complex', filter, '-map', '[out]', '-t', String(start), `out/${id}-voice.wav`]);
+execFileSync('ffmpeg', [...args, '-filter_complex', filter, '-map', '[out]', '-t', String(totalDur), `out/${id}-voice.wav`]);
 
 writeFileSync(
   `universe/films/${id}.voice.json`,
@@ -126,4 +133,4 @@ writeFileSync(
   ),
 );
 rmSync(tmp, { recursive: true, force: true });
-console.log(`${lines.length} lines (${LANG}), ${start} s -> out/${id}-voice.wav`);
+console.log(`${lines.length} lines (${LANG}), ${totalDur} s -> out/${id}-voice.wav`);
