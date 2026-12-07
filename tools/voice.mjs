@@ -12,7 +12,7 @@ import { pathToFileURL } from 'node:url';
 const argv = process.argv.slice(2);
 const projIdx = argv.indexOf('--project');
 const projectDir = projIdx !== -1 ? path.resolve(argv[projIdx + 1]) : (process.env.PAPER_PROJECT_DIR ? path.resolve(process.env.PAPER_PROJECT_DIR) : null);
-const pos = argv.filter((a, i) => i !== projIdx && i !== projIdx + 1);
+const pos = projIdx !== -1 ? argv.filter((_, i) => i !== projIdx && i !== projIdx + 1) : argv;
 const id = pos[0];
 if (!id) {
   console.error('usage: node tools/voice.mjs <film id> [--project <dir>]');

@@ -11,7 +11,10 @@ const ratioIdx = argv.indexOf('--ratio');
 const tall = ratioIdx !== -1 && argv[ratioIdx + 1] === '9:16';
 const projIdx = argv.indexOf('--project');
 const projectDir = projIdx !== -1 ? path.resolve(argv[projIdx + 1]) : (process.env.PAPER_PROJECT_DIR ? path.resolve(process.env.PAPER_PROJECT_DIR) : null);
-const pos = argv.filter((a, i) => i !== ratioIdx && i !== ratioIdx + 1 && i !== projIdx && i !== projIdx + 1);
+const skip = new Set();
+if (ratioIdx !== -1) { skip.add(ratioIdx); skip.add(ratioIdx + 1); }
+if (projIdx !== -1) { skip.add(projIdx); skip.add(projIdx + 1); }
+const pos = argv.filter((_, i) => !skip.has(i));
 const [scene = 'little-mermaid', style = 'paper', width = tall ? '720' : '1280', fps = '30'] = pos;
 const filmId = scene.replace('story:', '');
 const dir = path.join(os.tmpdir(), `tenet-paper-frames-${filmId}-${style}-${process.pid}`);
