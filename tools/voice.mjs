@@ -7,11 +7,12 @@ import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { generateSoundtrackWav } from './music.mjs';
 
 const argv = process.argv.slice(2);
 const projIdx = argv.indexOf('--project');
 const projectDir = projIdx !== -1 ? path.resolve(argv[projIdx + 1]) : (process.env.PAPER_PROJECT_DIR ? path.resolve(process.env.PAPER_PROJECT_DIR) : null);
-const pos = projIdx !== -1 ? argv.filter((_, i) => i !== projIdx && i !== projIdx + 1) : argv;
+const pos = argv.filter((a, i) => a !== '--no-music' && (projIdx === -1 || (i !== projIdx && i !== projIdx + 1)));
 const id = pos[0];
 if (!id) {
   console.error('usage: node tools/voice.mjs <film id> [--project <dir>]');
@@ -140,20 +141,50 @@ if (shiftedCount > 0 || extendedScenes > 0) {
   console.log(`synced timeline: shifted ${shiftedCount} beat(s), extended ${extendedScenes} scene(s) -> total ${totalDur}s`);
 }
 
-// 4. Mix all lines at their exact synced global timestamps
+// 4. Mix all lines at their exact synced global timestamps + optional ducked background soundtrack
 const args = ['-v', 'error', '-y'];
 lines.forEach((l) => args.push('-i', l.file));
-const filter =
+const voiceFilter =
   lines.map((l, i) => `[${i}]adelay=${Math.round(l.at * 1000)}:all=1[a${i}]`).join(';') +
   ';' +
   lines.map((_, i) => `[a${i}]`).join('') +
-  `amix=inputs=${lines.length}:normalize=0,apad=whole_dur=${totalDur}[out]`;
+  `amix=inputs=${lines.length}:normalize=0,apad=whole_dur=${totalDur}[voice]`;
 
 const outWav = projectDir ? path.join(projectDir, `${id}-voice.wav`) : path.resolve(`out/${id}-voice.wav`);
 const outVoiceJson = projectDir ? path.join(projectDir, `${id}.voice.json`) : path.resolve(`universe/films/${id}.voice.json`);
 mkdirSync(path.dirname(outWav), { recursive: true });
 mkdirSync(path.dirname(outVoiceJson), { recursive: true });
-execFileSync('ffmpeg', [...args, '-filter_complex', filter, '-map', '[out]', '-t', String(totalDur), outWav]);
+
+const musicSpec = argv.includes('--no-music') ? 'none' : (film.music ?? 'fairy');
+if (musicSpec && musicSpec !== 'none') {
+  const voiceOnlyWav = path.join(tmp, 'voice_only.wav');
+  execFileSync('ffmpeg', [...args, '-filter_complex', voiceFilter, '-map', '[voice]', '-ar', '48000', '-ac', '2', '-t', String(totalDur), voiceOnlyWav]);
+
+  const bgmWav = path.join(tmp, 'bgm.wav');
+  const speechSpans = lines.map((l) => [Math.max(0, l.at - 0.25), l.at + l.dur + 0.35]);
+  if (typeof musicSpec === 'string' && existsSync(musicSpec)) {
+    // Custom music file: loop, resample to 48kHz stereo, and sidechain-duck under voice
+    execFileSync('ffmpeg', [
+      '-v', 'error', '-y',
+      '-i', voiceOnlyWav,
+      '-stream_loop', '-1', '-i', musicSpec,
+      '-filter_complex',
+      `[1:a]aresample=48000,volume=0.35,afade=t=in:st=0:d=1.2,afade=t=out:st=${Math.max(0, totalDur - 2.2).toFixed(2)}:d=2.2[bg];[bg][0:a]sidechaincompress=threshold=0.03:ratio=5:attack=40:release=350[duck];[0:a][duck]amix=inputs=2:normalize=0[out]`,
+      '-map', '[out]', '-ar', '48000', '-ac', '2', '-t', String(totalDur), outWav,
+    ]);
+  } else {
+    generateSoundtrackWav(bgmWav, totalDur, speechSpans, String(musicSpec));
+    execFileSync('ffmpeg', [
+      '-v', 'error', '-y',
+      '-i', voiceOnlyWav,
+      '-i', bgmWav,
+      '-filter_complex', '[0:a][1:a]amix=inputs=2:normalize=0[out]',
+      '-map', '[out]', '-ar', '48000', '-ac', '2', '-t', String(totalDur), outWav,
+    ]);
+  }
+} else {
+  execFileSync('ffmpeg', [...args, '-filter_complex', voiceFilter, '-map', '[voice]', '-ar', '48000', '-ac', '2', '-t', String(totalDur), outWav]);
+}
 
 const voiceMeta = {
   sceneDurations,
@@ -168,4 +199,4 @@ const voiceMeta = {
 };
 writeFileSync(outVoiceJson, JSON.stringify(voiceMeta, null, 1));
 rmSync(tmp, { recursive: true, force: true });
-console.log(`${lines.length} lines (${LANG}), ${totalDur} s -> ${outWav}`);
+console.log(`${lines.length} lines (${LANG}, music=${musicSpec}), ${totalDur} s -> ${outWav}`);

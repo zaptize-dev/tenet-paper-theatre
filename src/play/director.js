@@ -303,28 +303,37 @@ function compileScene(scene, set, puppets, first = false) {
     const vg = g.createRadialGradient(W / 2, H / 2, H * 0.45, W / 2, H / 2, Math.max(W, H) * 0.75);
     vg.addColorStop(0, 'rgba(20,14,8,0)'); vg.addColorStop(1, 'rgba(20,14,8,0.34)');
     g.fillStyle = vg; g.fillRect(0, 0, W, H);
+    const TITLE_FONT = '"Georgia","Liberation Serif","DejaVu Serif","Songti SC",serif';
     if (scene.title) {
       const [t0, t1] = scene.title.at ?? [0.5, 3.6], f = Math.min(span(t, t0, t0 + 0.8), 1 - span(t, t1 - 0.8, t1));
       if (f > 0) {
-        g.globalAlpha = f; g.textAlign = 'center'; g.fillStyle = '#fffaf0'; g.shadowColor = 'rgba(20,20,30,0.6)'; g.shadowBlur = 26 * k;
-        g.font = `600 ${118 * k}px "Songti SC","STSong",serif`; g.fillText(scene.title.text, W / 2, H * 0.44);
-        if (scene.title.sub) { g.font = `400 ${34 * k}px "Songti SC","STSong",serif`; g.fillText(scene.title.sub, W / 2, H * 0.44 + 72 * k); }
+        g.globalAlpha = f; g.textAlign = 'center'; g.fillStyle = '#fffaf0'; g.shadowColor = 'rgba(18,14,24,0.72)'; g.shadowBlur = 28 * k;
+        g.font = `700 ${112 * k}px ${TITLE_FONT}`; g.fillText(scene.title.text, W / 2, H * 0.44);
+        if (scene.title.sub) { g.font = `italic 400 ${36 * k}px ${TITLE_FONT}`; g.fillText(scene.title.sub, W / 2, H * 0.44 + 72 * k); }
         g.shadowBlur = 0; g.globalAlpha = 1;
       }
     }
-    // words: a strip of paper at the bottom
+    // words: a strip of paper at the bottom (word-wrapped for Latin languages)
     const line = [...beats].reverse().find((b) => (b.caption || b.say) && t >= b.t && t < b.t + (b.for ?? Math.max(2.4, (b.caption ?? b.say).length * 0.24)));
     if (line) {
-      const text = line.caption ?? line.say, dur = line.for ?? Math.max(2.4, text.length * 0.24), f = envelope(t, line.t, dur, 0.25);
-      g.font = `500 ${42 * k}px "Songti SC","STSong",serif`; g.textAlign = 'center';
-      const maxW = W * 0.8, rows = []; let row = '';
-      for (const ch of text) { if (g.measureText(row + ch).width > maxW) { rows.push(row); row = ch; } else row += ch; }
-      rows.push(row);
-      const lh = 60 * k, bw = Math.max(...rows.map((r) => g.measureText(r).width)) + 80 * k, bh = rows.length * lh + 34 * k, bx = (W - bw) / 2, by = H - bh - 54 * k;
-      g.globalAlpha = f * 0.93; g.fillStyle = PAPER; g.shadowColor = 'rgba(30,20,10,0.35)'; g.shadowBlur = 18 * k; g.shadowOffsetY = 6 * k;
+      const text = line.caption ?? line.say, dur = line.for ?? Math.max(2.4, text.length * 0.24), f = envelope(t, line.t, dur, 0.22);
+      g.font = `500 ${42 * k}px ${TITLE_FONT}`; g.textAlign = 'center';
+      const maxW = W * 0.78, rows = [];
+      const words = text.trim().split(/\s+/);
+      let row = '';
+      for (const word of words) {
+        const cand = row ? `${row} ${word}` : word;
+        if (row && g.measureText(cand).width > maxW) { rows.push(row); row = word; }
+        else row = cand;
+      }
+      if (row) rows.push(row);
+      const lh = 58 * k, bw = Math.max(...rows.map((r) => g.measureText(r).width)) + 84 * k, bh = rows.length * lh + 34 * k, bx = (W - bw) / 2, by = H - bh - 50 * k;
+      g.globalAlpha = f * 0.94; g.fillStyle = PAPER; g.shadowColor = 'rgba(26,18,10,0.38)'; g.shadowBlur = 20 * k; g.shadowOffsetY = 6 * k;
       g.beginPath(); g.roundRect(bx, by, bw, bh, 18 * k); g.fill();
-      g.shadowBlur = 0; g.shadowOffsetY = 0; g.globalAlpha = f; g.fillStyle = '#3b2c22';
-      rows.forEach((r, i) => g.fillText(r, W / 2, by + 17 * k + lh * (i + 0.72)));
+      g.shadowBlur = 0; g.shadowOffsetY = 0;
+      g.strokeStyle = 'rgba(72,52,36,0.22)'; g.lineWidth = 2 * k; g.stroke();
+      g.globalAlpha = f; g.fillStyle = '#2e2118';
+      rows.forEach((r, i) => g.fillText(r, W / 2, by + 17 * k + lh * (i + 0.73)));
       g.globalAlpha = 1;
     }
     // a breath of paper between scenes

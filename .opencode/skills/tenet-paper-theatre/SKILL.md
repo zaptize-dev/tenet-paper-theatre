@@ -51,6 +51,7 @@ Crie `<id>.mjs` **diretamente na raiz do projeto ativo** usando `write_file`:
     export const film = {
       id: 'pequena-sereia',
       lang: 'pt',
+      music: 'ocean', // 'fairy' (padrão), 'ocean', 'adventure', 'gentle', 'none' ou caminho de .mp3/.wav
       voices: {
         narrator: 'Clarice',
         mer: 'Manuela-Lu',
@@ -60,7 +61,8 @@ Crie `<id>.mjs` **diretamente na raiz do projeto ativo** usando `write_file`:
     };
     ```
 - **Legendas e narração curtas**: máximo **12–16 palavras por frase** (`caption` para narrador, `say` + `who` para falas de personagens), de 2 a 4 falas por cena, deixando ~3–5s entre falas.
-- **Câmera (`camera: [[t, alvo, zoom], ...]`)**: 4 a 6 keyframes por cena — comece mostrando o cenário (`0.65–0.85`), aproxime (`1.0–1.3`) nas falas e expressões importantes. Use `'@nome'` para acompanhar o personagem.
+- **Câmera (`camera: [[t, alvo, zoom], ...]`)**: 4 a 6 keyframes por cena — comece mostrando o cenário (`0.65–0.85`), aproxime (`1.0–1.25`) nas falas e expressões importantes. Use `'@nome'` para acompanhar o personagem.
+  - **Regra de enquadramento em diálogos**: SEMPRE enquadre **quem está falando** (use `'@quemFala'` ou plano médio `zoom 0.72–0.90` centralizado entre os dois personagens). **NUNCA** deixe um personagem que está falando cortado na borda da tela — verifique nos stills!
 - **Ações (`act`)**: `wave`, `waveBack`, `cheer`, `point`, `pointBack`, `reach`, `hold`, `nod`, `shake`, `jump`, `surprise`, `sad`, `laugh`, `shiver`, `cast`, `sit`, `hug`, `clap`.
 - **Expressões (`mood`)**: `mouth` (`smile`, `grin`, `o`, `frown`, `shy`), `eyes` (`open`, `shut`).
 - **Efeitos**: `flash`, `shake`, `sparkle` (`steady: true`, `halo`, `size`, `at`), `bubbles`.
@@ -70,7 +72,7 @@ Crie `<id>.mjs` **diretamente na raiz do projeto ativo** usando `write_file`:
 cd "<SKILL_REPO_DIR>" && node tools/voice.mjs <id> --project "<ACTIVE_PROJECT_DIR>"
 ```
 Isso gera `<ACTIVE_PROJECT_DIR>/<id>-voice.wav` e `<ACTIVE_PROJECT_DIR>/<id>.voice.json` em CPU (sem pausar a GPU).
-- O script **espaça automaticamente qualquer sobreposição (`overlap`) com 0.25s de folga** na mixagem — rode **apenas 1 vez** e siga direto para os stills e para o `film.mjs` (não fique ajustando timestamps em loop).
+- O script **sincroniza automaticamente áudio, legendas e durações das cenas** (com folga de `0.3s` entre falas) e mixa uma **trilha sonora suave com *ducking* automático** (`film.music`: `'fairy'`, `'ocean'`, `'adventure'`, `'gentle'` ou `'none'`) — rode **apenas 1 vez** e siga direto para os stills e para o `film.mjs`.
 
 ### 4. Conferir Stills Antes de Renderizar
 ```bash

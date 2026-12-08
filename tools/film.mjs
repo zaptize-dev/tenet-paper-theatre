@@ -58,7 +58,7 @@ const voice = projectDir ? path.join(projectDir, `${filmId}-voice.wav`) : path.r
 if (existsSync(voice)) {
   const silent = out.replace('.mp4', '-silent.mp4');
   renameSync(out, silent);
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', silent, '-i', voice, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-shortest', '-movflags', '+faststart', out]);
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', silent, '-i', voice, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '48000', '-ac', '2', '-shortest', '-movflags', '+faststart', out]);
   rmSync(silent);
 }
 console.log(out);
