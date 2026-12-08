@@ -7,13 +7,29 @@ const load = async (path, what) => { try { return await import(/* @vite-ignore *
 
 // options are passed to the character's rig(): an outfit, a colour variant ...
 export async function loadRig(id, options) {
+  const proj = new URLSearchParams(location.search).get('project');
+  if (proj) {
+    try {
+      const custom = await load(`/api/project-film?project=${encodeURIComponent(proj)}&file=${encodeURIComponent(`cast/${id}.mjs`)}`, `custom character "${id}"`);
+      if (custom?.rig) return inCharacter(() => custom.rig(options));
+    } catch { /* fall back to built-in catalog */ }
+  }
   // rigs are built "as a character": a style may treat a character's skin on its own terms
   if (id === 'mermaid') { const m = await load('/tools/paper/mermaid.mjs', 'the mermaid'); return inCharacter(() => m.mermaidRig()); }
   const mod = await load(`/tools/paper/cast/${id}.mjs`, `character "${id}"`);
   if (!mod.rig) throw new Error(`character "${id}" has no rig()`);
   return inCharacter(() => mod.rig(options));
 }
-export async function loadSet(id) { return (await load(`/tools/paper/sets/${id}.mjs`, `place "${id}"`)).set; }
+export async function loadSet(id) {
+  const proj = new URLSearchParams(location.search).get('project');
+  if (proj) {
+    try {
+      const custom = await load(`/api/project-film?project=${encodeURIComponent(proj)}&file=${encodeURIComponent(`sets/${id}.mjs`)}`, `custom place "${id}"`);
+      if (custom?.set) return custom.set;
+    } catch { /* fall back to built-in catalog */ }
+  }
+  return (await load(`/tools/paper/sets/${id}.mjs`, `place "${id}"`)).set;
+}
 export async function loadFilm(id) {
   const proj = new URLSearchParams(location.search).get('project');
   const filmUrl = proj

@@ -325,18 +325,20 @@ function compileScene(scene, set, puppets, first = false) {
         }
         if (tRow) tRows.push(tRow);
         const tLh = titleSize * 1.18;
+        const padY = 32 * tk;
+        const subGap = scene.title.sub ? 18 * tk : 0;
         let plaqueW = Math.max(...tRows.map((r) => g.measureText(r).width));
         if (scene.title.sub) {
           g.font = `italic 500 ${subSize}px ${TITLE_FONT}`;
           plaqueW = Math.max(plaqueW, g.measureText(scene.title.sub).width);
         }
-        plaqueW = Math.min(W * 0.9, plaqueW + 88 * tk);
-        const plaqueH = tRows.length * tLh + (scene.title.sub ? subSize * 1.65 : 0) + 52 * tk;
+        plaqueW = Math.min(W * 0.9, plaqueW + 96 * tk);
+        const plaqueH = padY * 2 + tRows.length * tLh + (scene.title.sub ? subGap + subSize * 1.15 : 0);
         const px = (W - plaqueW) / 2;
-        const py = H * 0.36 - plaqueH / 2;
+        const py = H * 0.34 - plaqueH / 2;
 
-        // Clean storybook title plaque (crisp contrast on bright skies, no dark smudge)
-        g.fillStyle = 'rgba(26, 20, 30, 0.62)';
+        // Clean storybook title plaque (crisp contrast on bright skies, generous padding)
+        g.fillStyle = 'rgba(26, 20, 30, 0.64)';
         g.shadowColor = 'rgba(12, 10, 18, 0.35)';
         g.shadowBlur = 22 * tk;
         g.shadowOffsetY = 6 * tk;
@@ -351,15 +353,13 @@ function compileScene(scene, set, puppets, first = false) {
 
         g.fillStyle = '#fffaf0';
         g.font = `700 ${titleSize}px ${TITLE_FONT}`;
-        let ty = py + 26 * tk + tLh * 0.8;
-        for (const r of tRows) {
-          g.fillText(r, W / 2, ty);
-          ty += tLh;
-        }
+        tRows.forEach((r, idx) => {
+          g.fillText(r, W / 2, py + padY + titleSize * 0.88 + idx * tLh);
+        });
         if (scene.title.sub) {
           g.font = `italic 500 ${subSize}px ${TITLE_FONT}`;
           g.fillStyle = 'rgba(255, 248, 234, 0.92)';
-          g.fillText(scene.title.sub, W / 2, ty + subSize * 0.35);
+          g.fillText(scene.title.sub, W / 2, py + padY + tRows.length * tLh + subGap + subSize * 0.85);
         }
         g.restore();
       }

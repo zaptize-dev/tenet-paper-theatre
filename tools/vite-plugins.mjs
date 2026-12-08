@@ -25,7 +25,7 @@ export const filesApi = () => ({
         const u = new URL(req.url ?? '/', 'http://localhost');
         const proj = u.searchParams.get('project') || '';
         const file = u.searchParams.get('file') || '';
-        if (!proj || !file || file.includes('..') || file.includes('/') || file.includes('\\')) {
+        if (!proj || !file || file.includes('..') || file.includes('\\') || file.startsWith('/')) {
           res.statusCode = 400;
           return res.end('invalid params');
         }
