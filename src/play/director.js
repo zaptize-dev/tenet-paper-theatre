@@ -303,46 +303,73 @@ function compileScene(scene, set, puppets, first = false) {
     const vg = g.createRadialGradient(W / 2, H / 2, H * 0.45, W / 2, H / 2, Math.max(W, H) * 0.75);
     vg.addColorStop(0, 'rgba(20,14,8,0)'); vg.addColorStop(1, 'rgba(20,14,8,0.34)');
     g.fillStyle = vg; g.fillRect(0, 0, W, H);
+    const isTall = H > W;
+    const tk = isTall ? W / 1150 : k;
     const TITLE_FONT = '"Georgia","Liberation Serif","DejaVu Serif","Songti SC",serif';
     if (scene.title) {
       const [t0, t1] = scene.title.at ?? [0.5, 3.6], f = Math.min(span(t, t0, t0 + 0.8), 1 - span(t, t1 - 0.8, t1));
       if (f > 0) {
         g.save();
         g.globalAlpha = f;
-        // Soft radial scrim behind title so white editorial type stays 100% legible over bright skies/palaces
-        const cy = H * (scene.title.sub ? 0.45 : 0.43);
-        const scrim = g.createRadialGradient(W / 2, cy, 40 * k, W / 2, cy, 560 * k);
-        scrim.addColorStop(0, 'rgba(18,14,24,0.52)');
-        scrim.addColorStop(0.65, 'rgba(18,14,24,0.22)');
-        scrim.addColorStop(1, 'rgba(18,14,24,0)');
-        g.fillStyle = scrim;
-        g.fillRect(0, 0, W, H);
-
         g.textAlign = 'center';
-        g.lineJoin = 'round';
-        g.strokeStyle = 'rgba(20,14,24,0.68)';
-        g.shadowColor = 'rgba(12,10,18,0.85)';
-        g.shadowBlur = 24 * k;
-        g.fillStyle = '#fffaf0';
-        g.font = `700 ${112 * k}px ${TITLE_FONT}`;
-        g.lineWidth = 8 * k;
-        g.strokeText(scene.title.text, W / 2, H * 0.44);
-        g.fillText(scene.title.text, W / 2, H * 0.44);
+        const titleSize = (isTall ? 82 : 106) * tk;
+        const subSize = (isTall ? 34 : 36) * tk;
+        g.font = `700 ${titleSize}px ${TITLE_FONT}`;
+        const maxTW = W * 0.84;
+        const tRows = [];
+        let tRow = '';
+        for (const w of String(scene.title.text || '').trim().split(/\s+/)) {
+          const cand = tRow ? `${tRow} ${w}` : w;
+          if (tRow && g.measureText(cand).width > maxTW) { tRows.push(tRow); tRow = w; }
+          else tRow = cand;
+        }
+        if (tRow) tRows.push(tRow);
+        const tLh = titleSize * 1.18;
+        let plaqueW = Math.max(...tRows.map((r) => g.measureText(r).width));
         if (scene.title.sub) {
-          g.font = `italic 500 ${38 * k}px ${TITLE_FONT}`;
-          g.lineWidth = 5 * k;
-          g.strokeText(scene.title.sub, W / 2, H * 0.44 + 72 * k);
-          g.fillText(scene.title.sub, W / 2, H * 0.44 + 72 * k);
+          g.font = `italic 500 ${subSize}px ${TITLE_FONT}`;
+          plaqueW = Math.max(plaqueW, g.measureText(scene.title.sub).width);
+        }
+        plaqueW = Math.min(W * 0.9, plaqueW + 88 * tk);
+        const plaqueH = tRows.length * tLh + (scene.title.sub ? subSize * 1.65 : 0) + 52 * tk;
+        const px = (W - plaqueW) / 2;
+        const py = H * 0.36 - plaqueH / 2;
+
+        // Clean storybook title plaque (crisp contrast on bright skies, no dark smudge)
+        g.fillStyle = 'rgba(26, 20, 30, 0.62)';
+        g.shadowColor = 'rgba(12, 10, 18, 0.35)';
+        g.shadowBlur = 22 * tk;
+        g.shadowOffsetY = 6 * tk;
+        g.beginPath();
+        g.roundRect(px, py, plaqueW, plaqueH, 24 * tk);
+        g.fill();
+        g.shadowBlur = 0;
+        g.shadowOffsetY = 0;
+        g.strokeStyle = 'rgba(255, 250, 240, 0.28)';
+        g.lineWidth = 2 * tk;
+        g.stroke();
+
+        g.fillStyle = '#fffaf0';
+        g.font = `700 ${titleSize}px ${TITLE_FONT}`;
+        let ty = py + 26 * tk + tLh * 0.8;
+        for (const r of tRows) {
+          g.fillText(r, W / 2, ty);
+          ty += tLh;
+        }
+        if (scene.title.sub) {
+          g.font = `italic 500 ${subSize}px ${TITLE_FONT}`;
+          g.fillStyle = 'rgba(255, 248, 234, 0.92)';
+          g.fillText(scene.title.sub, W / 2, ty + subSize * 0.35);
         }
         g.restore();
       }
     }
-    // words: a strip of paper at the bottom (word-wrapped for Latin languages)
+    // words: a strip of paper at the bottom (word-wrapped for Latin languages, mobile-legible in 9:16)
     const line = [...beats].reverse().find((b) => (b.caption || b.say) && t >= b.t && t < b.t + (b.for ?? Math.max(2.4, (b.caption ?? b.say).length * 0.24)));
     if (line) {
       const text = line.caption ?? line.say, dur = line.for ?? Math.max(2.4, text.length * 0.24), f = envelope(t, line.t, dur, 0.22);
-      g.font = `500 ${42 * k}px ${TITLE_FONT}`; g.textAlign = 'center';
-      const maxW = W * 0.78, rows = [];
+      g.font = `500 ${42 * tk}px ${TITLE_FONT}`; g.textAlign = 'center';
+      const maxW = W * (isTall ? 0.82 : 0.78), rows = [];
       const words = text.trim().split(/\s+/);
       let row = '';
       for (const word of words) {
@@ -351,13 +378,13 @@ function compileScene(scene, set, puppets, first = false) {
         else row = cand;
       }
       if (row) rows.push(row);
-      const lh = 58 * k, bw = Math.max(...rows.map((r) => g.measureText(r).width)) + 84 * k, bh = rows.length * lh + 34 * k, bx = (W - bw) / 2, by = H - bh - 50 * k;
-      g.globalAlpha = f * 0.94; g.fillStyle = PAPER; g.shadowColor = 'rgba(26,18,10,0.38)'; g.shadowBlur = 20 * k; g.shadowOffsetY = 6 * k;
-      g.beginPath(); g.roundRect(bx, by, bw, bh, 18 * k); g.fill();
+      const lh = 58 * tk, bw = Math.max(...rows.map((r) => g.measureText(r).width)) + 76 * tk, bh = rows.length * lh + 32 * tk, bx = (W - bw) / 2, by = H - bh - (isTall ? 88 : 50) * tk;
+      g.globalAlpha = f * 0.94; g.fillStyle = PAPER; g.shadowColor = 'rgba(26,18,10,0.38)'; g.shadowBlur = 20 * tk; g.shadowOffsetY = 6 * tk;
+      g.beginPath(); g.roundRect(bx, by, bw, bh, 18 * tk); g.fill();
       g.shadowBlur = 0; g.shadowOffsetY = 0;
-      g.strokeStyle = 'rgba(72,52,36,0.22)'; g.lineWidth = 2 * k; g.stroke();
+      g.strokeStyle = 'rgba(72,52,36,0.22)'; g.lineWidth = 2 * tk; g.stroke();
       g.globalAlpha = f; g.fillStyle = '#2e2118';
-      rows.forEach((r, i) => g.fillText(r, W / 2, by + 17 * k + lh * (i + 0.73)));
+      rows.forEach((r, i) => g.fillText(r, W / 2, by + 16 * tk + lh * (i + 0.73)));
       g.globalAlpha = 1;
     }
     // a breath of paper between scenes
