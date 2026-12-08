@@ -307,10 +307,34 @@ function compileScene(scene, set, puppets, first = false) {
     if (scene.title) {
       const [t0, t1] = scene.title.at ?? [0.5, 3.6], f = Math.min(span(t, t0, t0 + 0.8), 1 - span(t, t1 - 0.8, t1));
       if (f > 0) {
-        g.globalAlpha = f; g.textAlign = 'center'; g.fillStyle = '#fffaf0'; g.shadowColor = 'rgba(18,14,24,0.72)'; g.shadowBlur = 28 * k;
-        g.font = `700 ${112 * k}px ${TITLE_FONT}`; g.fillText(scene.title.text, W / 2, H * 0.44);
-        if (scene.title.sub) { g.font = `italic 400 ${36 * k}px ${TITLE_FONT}`; g.fillText(scene.title.sub, W / 2, H * 0.44 + 72 * k); }
-        g.shadowBlur = 0; g.globalAlpha = 1;
+        g.save();
+        g.globalAlpha = f;
+        // Soft radial scrim behind title so white editorial type stays 100% legible over bright skies/palaces
+        const cy = H * (scene.title.sub ? 0.45 : 0.43);
+        const scrim = g.createRadialGradient(W / 2, cy, 40 * k, W / 2, cy, 560 * k);
+        scrim.addColorStop(0, 'rgba(18,14,24,0.52)');
+        scrim.addColorStop(0.65, 'rgba(18,14,24,0.22)');
+        scrim.addColorStop(1, 'rgba(18,14,24,0)');
+        g.fillStyle = scrim;
+        g.fillRect(0, 0, W, H);
+
+        g.textAlign = 'center';
+        g.lineJoin = 'round';
+        g.strokeStyle = 'rgba(20,14,24,0.68)';
+        g.shadowColor = 'rgba(12,10,18,0.85)';
+        g.shadowBlur = 24 * k;
+        g.fillStyle = '#fffaf0';
+        g.font = `700 ${112 * k}px ${TITLE_FONT}`;
+        g.lineWidth = 8 * k;
+        g.strokeText(scene.title.text, W / 2, H * 0.44);
+        g.fillText(scene.title.text, W / 2, H * 0.44);
+        if (scene.title.sub) {
+          g.font = `italic 500 ${38 * k}px ${TITLE_FONT}`;
+          g.lineWidth = 5 * k;
+          g.strokeText(scene.title.sub, W / 2, H * 0.44 + 72 * k);
+          g.fillText(scene.title.sub, W / 2, H * 0.44 + 72 * k);
+        }
+        g.restore();
       }
     }
     // words: a strip of paper at the bottom (word-wrapped for Latin languages)

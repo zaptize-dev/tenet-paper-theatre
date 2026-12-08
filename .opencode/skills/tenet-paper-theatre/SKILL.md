@@ -43,26 +43,34 @@ Consulte o formato de roteiro lendo `<SKILL_REPO_DIR>/src/play/director.js` (top
 ### 2. Escrever o Roteiro `<id>.mjs` no Projeto Ativo (`write_file`)
 Crie `<id>.mjs` **diretamente na raiz do projeto ativo** usando `write_file`:
 
-- **Vozes PT-BR nativas (`film.voices`)**: configure `lang: 'pt'` e escolha vozes do catálogo `gradium/phonon-voices`:
-  - **Masculinas**: `'Kauã'` (vibrante/firme), `'Otávio'` (narrador grave e envolvente), `'Davi'` (alegre), `'Igor'`, `'Vitor'`, `'Marcelo'` (profundo).
-  - **Femininas**: `'Manuela-Lu'` (doce/jovem), `'Rafaela'` (animada), `'Isadora'` (leve), `'Clarice'` (narradora calma), `'Débora'`, `'Flávia'`.
+- **Vozes PT-BR nativas (`film.voices`) — GÊNERO E IDADE OBRIGATORIAMENTE ALINHADOS**: configure `lang: 'pt'` e mapeie **TODOS** os personagens que têm falas (`say`) em `film.voices` usando a exata chave `who` do `cast`, respeitando gênero e faixa etária (NUNCA dê voz masculina a uma bruxa/princesa nem voz feminina a um rei/príncipe!):
+  - **Feminina jovem** (sereia, princesa, menina, bailarina, fada): `'Manuela-Lu'` (doce/jovem), `'Rafaela'` (animada), `'Isadora'` (leve).
+  - **Feminina adulta / madura / grave** (bruxa, rainha, mãe, avó, narradora): `'Débora'` (grave/firme — ideal para bruxas e vilãs), `'Clarice'` (calma/elegante — ideal para narradora ou rainha), `'Flávia'` (articulada).
+  - **Masculina jovem** (príncipe, menino, soldado, herói): `'Kauã'` (vibrante/firme), `'Davi'` (alegre), `'Igor'` (ágil), `'Vitor'` (focado).
+  - **Masculina adulta / madura / grave** (rei, imperador, mago, pai, lobo, narrador épico): `'Otávio'` (grave/envolvente), `'Marcelo'` (profundo/sério).
+  - **Clima musical por cena (`scene.mood`)**: defina `music: 'ocean'` (ou `'fairy'`) no `film` e sobrescreva `mood` em cenas específicas (`'tense'` na tempestade/bruxa, `'sad'` em despedidas/tristeza, `'adventure'` em ação, `'fairy'`/`'ocean'`/`'gentle'` em cenas calmas).
   - Exemplo:
     ```js
     export const film = {
       id: 'pequena-sereia',
       lang: 'pt',
-      music: 'ocean', // 'fairy' (padrão), 'ocean', 'adventure', 'gentle', 'none' ou caminho de .mp3/.wav
+      music: 'ocean',
       voices: {
         narrator: 'Clarice',
         mer: 'Manuela-Lu',
+        witch: 'Débora',
         prince: 'Kauã',
       },
-      scenes: [ ... ],
+      scenes: [
+        { place: 'seabed-garden', mood: 'ocean', duration: 15, ... },
+        { place: 'witch-cave', mood: 'tense', duration: 15, ... },
+      ],
     };
     ```
 - **Legendas e narração curtas**: máximo **12–16 palavras por frase** (`caption` para narrador, `say` + `who` para falas de personagens), de 2 a 4 falas por cena, deixando ~3–5s entre falas.
 - **Câmera (`camera: [[t, alvo, zoom], ...]`)**: 4 a 6 keyframes por cena — comece mostrando o cenário (`0.65–0.85`), aproxime (`1.0–1.25`) nas falas e expressões importantes. Use `'@nome'` para acompanhar o personagem.
   - **Regra de enquadramento em diálogos**: SEMPRE enquadre **quem está falando** (use `'@quemFala'` ou plano médio `zoom 0.72–0.90` centralizado entre os dois personagens). **NUNCA** deixe um personagem que está falando cortado na borda da tela — verifique nos stills!
+  - **Regra anti-cena-vazia e anti-monotonia**: TODO personagem citado na narração ou em diálogo (ex.: bruxa, príncipe, noiva, rei) **PRECISA** estar presente no `cast` da cena e visível no enquadramento! **NUNCA** repita 2 ou mais cenas estáticas no mesmo cenário sem entrada de novos personagens, deslocamento (`go`) e ações (`act`/`mood`) visíveis.
 - **Ações (`act`)**: `wave`, `waveBack`, `cheer`, `point`, `pointBack`, `reach`, `hold`, `nod`, `shake`, `jump`, `surprise`, `sad`, `laugh`, `shiver`, `cast`, `sit`, `hug`, `clap`.
 - **Expressões (`mood`)**: `mouth` (`smile`, `grin`, `o`, `frown`, `shy`), `eyes` (`open`, `shut`).
 - **Efeitos**: `flash`, `shake`, `sparkle` (`steady: true`, `halo`, `size`, `at`), `bubbles`.

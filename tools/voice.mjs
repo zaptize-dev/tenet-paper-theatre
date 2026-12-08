@@ -30,7 +30,37 @@ const filmFile = projectDir
   : path.resolve(`universe/films/${id}.mjs`);
 const { film } = await import(pathToFileURL(filmFile).href);
 
-function resolveVoiceSpec(raw, fallbackVoice = 'Kauã') {
+function inferCharacterVoice(who, actor, fallbackVoice = 'Clarice') {
+  const key = `${who || ''} ${actor || ''}`.toLowerCase();
+  // Mature / dark / authoritative female characters (witches, queens, grandmothers, mothers)
+  if (/(witch|bruxa|queen|rainha|grandm|vov[oó]|av[oó]|m[aã]e|mother|lady|dama|madrasta|fada-madrinha|old-queen)/.test(key)) {
+    return 'Débora';
+  }
+  // Young female characters (mermaids, princesses, girls, dancers)
+  if (/(mer|sereia|princess|princesa|girl|menina|gerda|thumbelina|polegar|dancer|bailarina|match|whale|goldfish|robber|fada|fairy|noiva|bride|mulher|ela)/.test(key)) {
+    return 'Manuela-Lu';
+  }
+  // Mature / deep / villain male characters (kings, emperors, fathers, wolves, giants, villains)
+  if (/(king|rei|emperor|imperador|father|pai|av[oô]|wizard|mago|wolf|lobo|giant|gigante|dragon|drag[aã]o|captain|capit[aã]o|demon|vill|vil[aã]o|swindler)/.test(key)) {
+    return 'Otávio';
+  }
+  // Young / heroic male characters (princes, boys, soldiers)
+  if (/(prince|pr[ií]ncipe|boy|menino|kai|soldier|soldado|her[oó]i|hero|duck|pato|dino|jovem|ele)/.test(key)) {
+    return 'Kauã';
+  }
+  return fallbackVoice;
+}
+
+function inferSceneMood(scene, defaultMood) {
+  if (scene.mood) return scene.mood;
+  const hint = `${scene.place || ''} ${scene.title?.text || ''}`.toLowerCase();
+  if (/(storm|tempest|witch|bruxa|cave|caverna|dark|night-storm|meteor|fire|vulc|demon)/.test(hint)) return 'tense';
+  if (/(sad|triste|farewell|adeus|death|espuma|foam|cry)/.test(hint)) return 'sad';
+  if (/(sea|ocean|mar|beach|praia|coral|harbour|porto)/.test(hint)) return 'ocean';
+  return defaultMood;
+}
+
+function resolveVoiceSpec(raw, fallbackVoice = 'Clarice') {
   if (!raw) return { voice: fallbackVoice };
   if (typeof raw === 'string') return { voice: raw };
   return {
@@ -40,7 +70,7 @@ function resolveVoiceSpec(raw, fallbackVoice = 'Kauã') {
   };
 }
 
-const NARRATOR = resolveVoiceSpec(film.voices?.narrator, 'Kauã');
+const NARRATOR = resolveVoiceSpec(film.voices?.narrator, 'Clarice');
 const LANG = film.lang || 'pt';
 
 const tmp = path.join(os.tmpdir(), `tenet-paper-voice-${id}-${process.pid}`);
@@ -48,11 +78,22 @@ rmSync(tmp, { recursive: true, force: true });
 mkdirSync(tmp, { recursive: true });
 
 const lines = [];
+const usedVoices = new Map();
 film.scenes.forEach((scene, si) => {
   (scene.beats ?? []).forEach((b, bi) => {
     const rawText = b.caption ?? b.say;
     if (!rawText) return;
-    const v = b.say ? resolveVoiceSpec(film.voices?.[b.who], NARRATOR.voice) : NARRATOR;
+    let v;
+    if (b.say) {
+      const actor = scene.cast?.[b.who]?.actor || '';
+      const explicit = film.voices?.[b.who] || (actor ? film.voices?.[actor] : null);
+      const fallback = inferCharacterVoice(b.who, actor, NARRATOR.voice);
+      v = resolveVoiceSpec(explicit, fallback);
+      usedVoices.set(`${b.who || actor || 'personagem'}`, v.voice);
+    } else {
+      v = NARRATOR;
+      usedVoices.set('narrator', v.voice);
+    }
     lines.push({
       scene: si,
       beatIdx: bi,
@@ -173,7 +214,13 @@ if (musicSpec && musicSpec !== 'none') {
       '-map', '[out]', '-ar', '48000', '-ac', '2', '-t', String(totalDur), outWav,
     ]);
   } else {
-    generateSoundtrackWav(bgmWav, totalDur, speechSpans, String(musicSpec));
+    let segStart = 0;
+    const sceneSegments = film.scenes.map((sc, si) => {
+      const seg = { start: segStart, end: segStart + sceneDurations[si], mood: inferSceneMood(sc, String(musicSpec)) };
+      segStart += sceneDurations[si];
+      return seg;
+    });
+    generateSoundtrackWav(bgmWav, totalDur, speechSpans, String(musicSpec), sceneSegments);
     execFileSync('ffmpeg', [
       '-v', 'error', '-y',
       '-i', voiceOnlyWav,
@@ -199,4 +246,5 @@ const voiceMeta = {
 };
 writeFileSync(outVoiceJson, JSON.stringify(voiceMeta, null, 1));
 rmSync(tmp, { recursive: true, force: true });
-console.log(`${lines.length} lines (${LANG}, music=${musicSpec}), ${totalDur} s -> ${outWav}`);
+const voiceSummary = Array.from(usedVoices.entries()).map(([k, v]) => `${k}=${v}`).join(', ');
+console.log(`${lines.length} lines (${LANG}, music=${musicSpec}, voices: ${voiceSummary}), ${totalDur} s -> ${outWav}`);
