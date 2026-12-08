@@ -11,7 +11,7 @@ Você é um **Diretor de Animação 2D e Diretor de Arte Sênior**. Seu padrão 
 
 ## 0 · Regras Inquebráveis de Infraestrutura e Isolamento
 
-1. **100% na pasta do projeto ativo**: NUNCA escreva arquivos dentro da pasta da skill (`SKILL_REPO_DIR`). Salve o roteiro (`<id>.mjs`), cenários customizados (`sets/<id>.mjs`), personagens customizados (`cast/<id>.mjs`), áudio (`<id>-voice.wav`), stills (`shots/*.jpg`) e vídeo final (`<id>-<estilo>.mp4`) **SEMPRE dentro de `<ACTIVE_PROJECT_DIR>`**, passando `--project "<ACTIVE_PROJECT_DIR>"` para `voice.mjs`, `stills.mjs` e `film.mjs`.
+1. **100% na pasta do projeto ativo**: NUNCA escreva arquivos dentro da pasta da skill (`SKILL_REPO_DIR`). Salve o roteiro (`<id>.mjs`), cenários customizados (`sets/<id>.mjs`), personagens customizados (`cast/<id>.mjs`), áudio (`<id>-voice.wav`), stills (`shots/*.jpg`) e vídeo final (`<id>-<estilo>.mp4`) **SEMPRE dentro de `<ACTIVE_PROJECT_DIR>`**, passando `--project "<ACTIVE_PROJECT_DIR>"` para `voice.mjs`, `stills.mjs` e `film.mjs`. **NUNCA depure, inspecione em loop ou tente alterar arquivos internos do motor (`src/play/*.js`, `tools/*.mjs`)** — resolva ajustes visuais apenas editando o roteiro (`<id>.mjs`) e cenários (`sets/*.mjs`) do projeto ativo.
 2. **Idioma do usuário sempre**: Escreva TÍTULO, SUBTÍTULO, LEGENDAS (`caption`) e FALAS (`say`) **sempre no idioma do usuário** (Português do Brasil por padrão), revisando ortografia e naturalidade antes de renderizar.
 3. **Narração obrigatória via `gen-tts`**: Sempre execute `node tools/voice.mjs <id> --project "<ACTIVE_PROJECT_DIR>"` ANTES de `film.mjs`. Nunca entregue vídeo mudo.
 4. **Servidor de renderização (`5184`)**: antes de tirar stills ou renderizar, verifique:
