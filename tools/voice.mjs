@@ -1,8 +1,7 @@
 // Synthesizes a film's narration and dialogue using TeneT's local Gradium Phonon TTS (`gen-tts`, CPU-only)
-// and mixes every line onto one synced track:
-//   node tools/voice.mjs <film id>   ->  out/<id>-voice.wav  and  universe/films/<id>.voice.json
-// Captions are read by `film.voices.narrator` (default: "Kauã"); character `say` lines use `film.voices[who]`.
-// Each voice entry can be a string ("Manuela-Lu") or an object ({ voice: "Manuela-Lu", temperature: 0.3 }).
+// and computes a 100% synced timeline for BOTH audio and subtitles (extending scene durations when needed):
+//   node tools/voice.mjs <film id> [--project <dir>]
+// Outputs: <id>-voice.wav and <id>.voice.json (with exact sceneDurations + beat start/duration).
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
@@ -48,23 +47,23 @@ rmSync(tmp, { recursive: true, force: true });
 mkdirSync(tmp, { recursive: true });
 
 const lines = [];
-let start = 0;
 film.scenes.forEach((scene, si) => {
-  for (const b of scene.beats ?? []) {
-    const text = b.caption ?? b.say;
-    if (!text) continue;
+  (scene.beats ?? []).forEach((b, bi) => {
+    const rawText = b.caption ?? b.say;
+    if (!rawText) return;
     const v = b.say ? resolveVoiceSpec(film.voices?.[b.who], NARRATOR.voice) : NARRATOR;
     lines.push({
       scene: si,
-      t: b.t,
-      at: start + b.t + 0.12,
-      text: String(text).replace(/[“”"]/g, '').trim(),
+      beatIdx: bi,
+      origT: b.t,
+      newT: b.t,
+      text: String(rawText).replace(/[“”"]/g, '').trim(),
+      rawText: String(rawText),
       voice: v.voice,
       temperature: v.temperature,
       seed: v.seed,
     });
-  }
-  start += scene.duration;
+  });
 });
 
 if (!lines.length) {
@@ -73,9 +72,9 @@ if (!lines.length) {
   process.exit(0);
 }
 
-lines.sort((a, b) => a.at - b.at);
+lines.sort((a, b) => (a.scene - b.scene) || (a.origT - b.origT) || (a.beatIdx - b.beatIdx));
 
-// Generate all lines in a single gen-tts --batch call (loads Phonon model once)
+// 1. Synthesize all lines in a single gen-tts --batch call (loads Phonon model once)
 const batchInput = lines
   .map((l, i) => {
     const rawWav = path.resolve(tmp, `${i}_raw.wav`);
@@ -92,7 +91,7 @@ execFileSync(GEN_TTS, ['--lang', LANG, '--batch', '-'], {
   stdio: ['pipe', 'inherit', 'inherit'],
 });
 
-// Resample to 48kHz stereo and measure exact duration via ffprobe
+// 2. Resample to 48kHz stereo and measure exact duration via ffprobe
 lines.forEach((l, i) => {
   const wav = `${tmp}/${i}.wav`;
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', l.rawFile, '-ar', '48000', '-ac', '2', wav]);
@@ -106,21 +105,42 @@ lines.forEach((l, i) => {
   l.file = wav;
 });
 
+// 3. Re-time scene by scene so subtitles AND audio share the exact same clock (zero drift, zero overlap)
+const GAP_BETWEEN_LINES = 0.3;
+const TAIL_PAD = 0.55;
+const LEAD_IN = 0.08;
+const sceneDurations = film.scenes.map((s) => Number(s.duration) || 10);
 let shiftedCount = 0;
-for (let i = 1; i < lines.length; i++) {
-  const minAt = lines[i - 1].at + lines[i - 1].dur + 0.25;
-  if (lines[i].at < minAt) {
-    lines[i].at = minAt;
-    shiftedCount += 1;
+let extendedScenes = 0;
+
+let sceneStart = 0;
+for (let si = 0; si < film.scenes.length; si++) {
+  const sceneLines = lines.filter((l) => l.scene === si);
+  let cursor = 0;
+  for (const l of sceneLines) {
+    const targetT = Math.max(l.origT, cursor);
+    if (Math.abs(targetT - l.origT) > 0.01) shiftedCount += 1;
+    l.newT = Math.round(targetT * 100) / 100;
+    l.at = sceneStart + l.newT + LEAD_IN;
+    cursor = l.newT + l.dur + GAP_BETWEEN_LINES;
   }
-}
-if (shiftedCount > 0) {
-  console.log(`auto-spaced ${shiftedCount} overlapping line(s) with 0.25s gap (no manual re-run needed)`);
+  if (sceneLines.length) {
+    const lastInScene = sceneLines[sceneLines.length - 1];
+    const needed = Math.ceil((lastInScene.newT + lastInScene.dur + TAIL_PAD) * 10) / 10;
+    if (needed > sceneDurations[si]) {
+      sceneDurations[si] = needed;
+      extendedScenes += 1;
+    }
+  }
+  sceneStart += sceneDurations[si];
 }
 
-const last = lines[lines.length - 1];
-const totalDur = Math.max(start, Math.ceil((last.at + last.dur + 0.3) * 10) / 10);
+const totalDur = Math.round(sceneStart * 100) / 100;
+if (shiftedCount > 0 || extendedScenes > 0) {
+  console.log(`synced timeline: shifted ${shiftedCount} beat(s), extended ${extendedScenes} scene(s) -> total ${totalDur}s`);
+}
 
+// 4. Mix all lines at their exact synced global timestamps
 const args = ['-v', 'error', '-y'];
 lines.forEach((l) => args.push('-i', l.file));
 const filter =
@@ -135,13 +155,17 @@ mkdirSync(path.dirname(outWav), { recursive: true });
 mkdirSync(path.dirname(outVoiceJson), { recursive: true });
 execFileSync('ffmpeg', [...args, '-filter_complex', filter, '-map', '[out]', '-t', String(totalDur), outWav]);
 
-writeFileSync(
-  outVoiceJson,
-  JSON.stringify(
-    lines.map(({ scene, t, dur, text }) => ({ scene, t, dur: Math.round(dur * 100) / 100, text })),
-    null,
-    1,
-  ),
-);
+const voiceMeta = {
+  sceneDurations,
+  lines: lines.map(({ scene, beatIdx, origT, newT, dur, rawText }) => ({
+    scene,
+    beatIdx,
+    origT,
+    t: newT,
+    dur: Math.round(dur * 100) / 100,
+    text: rawText,
+  })),
+};
+writeFileSync(outVoiceJson, JSON.stringify(voiceMeta, null, 1));
 rmSync(tmp, { recursive: true, force: true });
 console.log(`${lines.length} lines (${LANG}), ${totalDur} s -> ${outWav}`);

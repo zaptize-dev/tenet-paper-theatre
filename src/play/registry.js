@@ -23,11 +23,32 @@ export async function loadFilm(id) {
     ? `/api/project-film?project=${encodeURIComponent(proj)}&file=${encodeURIComponent(`${id}.voice.json`)}&t=${Date.now()}`
     : `/universe/films/${id}.voice.json?${Date.now()}`;
   const film = structuredClone((await load(filmUrl, `film "${id}"`)).film);
-  // if the film has been voiced, keep each line on screen until its voice has finished
+  // if the film has been voiced, sync scene durations and each subtitle's exact start (t) and duration (for)
   try {
     const r = await fetch(voiceUrl);
     if (r.ok && (r.headers.get('content-type') ?? '').includes('json')) {
-      for (const v of await r.json()) { const b = film.scenes[v.scene]?.beats.find((x) => x.t === v.t && (x.caption ?? x.say) === v.text); if (b) b.for = Math.max(b.for ?? 0, v.dur + 0.5); }
+      const payload = await r.json();
+      const voiceLines = Array.isArray(payload) ? payload : (payload.lines || []);
+      if (Array.isArray(payload.sceneDurations)) {
+        payload.sceneDurations.forEach((d, si) => {
+          if (film.scenes[si] && Number.isFinite(d)) {
+            film.scenes[si].duration = Math.max(film.scenes[si].duration || 0, d);
+          }
+        });
+      }
+      for (const v of voiceLines) {
+        const beats = film.scenes[v.scene]?.beats;
+        if (!beats) continue;
+        let b = Number.isInteger(v.beatIdx) ? beats[v.beatIdx] : null;
+        if (!b || (b.caption ?? b.say) !== v.text) {
+          const matchT = v.origT ?? v.t;
+          b = beats.find((x) => x.t === matchT && (x.caption ?? x.say) === v.text);
+        }
+        if (b) {
+          if (Number.isFinite(v.t)) b.t = v.t;
+          b.for = Number((v.dur + 0.35).toFixed(2));
+        }
+      }
     }
   } catch { /* not voiced yet */ }
   return film;
