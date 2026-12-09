@@ -1,6 +1,6 @@
 // Shared humanoid/creature rig builder for built-in cast characters.
 // Produces the exact 15+ part hierarchy expected by src/play/director.js and tools/cast.mjs.
-import { C, blob, poly, ellipsePath, piece, flat, flatStrip, layer, ribbon, group, svg } from './kit.mjs';
+import { C, blob, poly, rrect, ellipsePath, piece, flat, flatStrip, layer, ribbon, group, svg } from './kit.mjs';
 import { face } from './cast.mjs';
 
 const turn = (deg, at, body) => `<g${deg ? ` transform="rotate(${deg} ${at[0]} ${at[1]})"` : ''}>${Array.isArray(body) ? body.join('') : body}</g>`;
@@ -144,6 +144,64 @@ function headgearPiece(hat, pal) {
   return '';
 }
 
+function animalEars(earStyle, pal) {
+  if (!earStyle) return '';
+  if (earStyle === 'fox' || earStyle === 'cat') {
+    return [
+      piece(poly([[148, 224], [126, 68], [244, 160]]), pal.skin, { f: 'p0' }),
+      piece(poly([[452, 224], [474, 68], [356, 160]]), pal.skin, { f: 'p0' }),
+      piece(poly([[158, 200], [144, 102], [220, 162]]), pal.hairDeep, { f: 's1' }),
+      piece(poly([[442, 200], [456, 102], [380, 162]]), pal.hairDeep, { f: 's1' }),
+    ].join('');
+  }
+  if (earStyle === 'bear' || earStyle === 'mouse') {
+    const r = earStyle === 'mouse' ? 68 : 48;
+    return [
+      piece(ellipsePath(162, 162, r, r), pal.skin, { f: 'p0' }),
+      piece(ellipsePath(438, 162, r, r), pal.skin, { f: 'p0' }),
+      layer('s1', [flat(ellipsePath(162, 162, r * 0.56, r * 0.56), pal.muzzle || C.blush), flat(ellipsePath(438, 162, r * 0.56, r * 0.56), pal.muzzle || C.blush)]),
+    ].join('');
+  }
+  if (earStyle === 'rabbit') {
+    return [
+      piece(ellipsePath(214, 96, 34, 102), pal.skin, { f: 'p0', rot: -12, at: [214, 96] }),
+      piece(ellipsePath(386, 96, 34, 102), pal.skin, { f: 'p0', rot: 12, at: [386, 96] }),
+      layer('s1', [
+        flat(ellipsePath(214, 96, 16, 72), C.blush, { rot: -12, at: [214, 96] }),
+        flat(ellipsePath(386, 96, 16, 72), C.blush, { rot: 12, at: [386, 96] }),
+      ]),
+    ].join('');
+  }
+  if (earStyle === 'elephant') {
+    return [
+      piece(ellipsePath(106, 294, 72, 102), pal.skin, { f: 'p0' }),
+      piece(ellipsePath(494, 294, 72, 102), pal.skin, { f: 'p0' }),
+      layer('s1', [flat(ellipsePath(112, 296, 46, 68), C.blush, { op: 0.45 }), flat(ellipsePath(488, 296, 46, 68), C.blush, { op: 0.45 })]),
+    ].join('');
+  }
+  if (earStyle === 'antlers') {
+    return [
+      piece(ribbon([[200, 170], [156, 74], [122, 46]], 14), pal.hairDeep, { f: 'p0' }),
+      piece(ribbon([[400, 170], [444, 74], [478, 46]], 14), pal.hairDeep, { f: 'p0' }),
+    ].join('');
+  }
+  return '';
+}
+
+function animalTail(tail, pal) {
+  if (!tail) return '';
+  if (tail === 'bushy') {
+    return piece(blob([[236, 636], [108, 560], [64, 466], [132, 434], [202, 514], [244, 606]], 0.55), pal.skin, { f: 'p0' });
+  }
+  if (tail === 'long') {
+    return piece(ribbon([[244, 628], [154, 650], [92, 594], [116, 536]], 18), pal.skin, { f: 'p0' });
+  }
+  if (tail === 'round') {
+    return piece(ellipsePath(214, 632, 34, 34), pal.muzzle || C.white, { f: 'p0' });
+  }
+  return '';
+}
+
 function glassesLayer(pal) {
   return layer('t', [
     flat(ellipsePath(216, 324, 48, 44), C.white, { op: 0.22 }),
@@ -159,6 +217,10 @@ export function createCharacter(cfg) {
     palette,
     hairStyle = 'short',
     hat = null,
+    earStyle = null,
+    snout = false,
+    tail = null,
+    headKind = 'round',
     dress = false,
     cape = false,
     glasses = false,
@@ -189,11 +251,20 @@ export function createCharacter(cfg) {
       nose: false, mouth: 'smile', my: 62, brow: BROW,
       cheek: { dx: 118, dy: 58, r: 26, color: C.blush, op: 0.55 }, ...mood,
     });
+    const headShape = headKind === 'box'
+      ? piece(rrect(126, 148, 348, 294, 46), pal.skin, { f: 'p1' })
+      : piece(blob([[300, 144], [396, 152], [456, 208], [478, 304], [468, 382], [418, 430], [300, 446], [182, 430], [132, 382], [122, 304], [144, 208], [204, 152]]), pal.skin, { f: 'p1' });
+    const muzzle = snout ? [
+      layer('s1', [flat(ellipsePath(300, 386, 82, 54), pal.muzzle || C.cream)]),
+      layer('t', [flat(ellipsePath(300, 356, 22, 15), pal.nose || C.ink)]),
+    ] : [];
     const head = [
+      animalEars(earStyle, pal),
       hairBack(hairStyle, pal),
-      layer('s1', [flat(ellipsePath(132, 342, 22, 28), pal.skin), flat(ellipsePath(468, 342, 22, 28), pal.skin)]),
-      piece(blob([[300, 144], [396, 152], [456, 208], [478, 304], [468, 382], [418, 430], [300, 446], [182, 430], [132, 382], [122, 304], [144, 208], [204, 152]]), pal.skin, { f: 'p1' }),
+      ...(earStyle ? [] : [layer('s1', [flat(ellipsePath(132, 342, 22, 28), pal.skin), flat(ellipsePath(468, 342, 22, 28), pal.skin)])]),
+      headShape,
       hairFront(hairStyle, pal),
+      ...muzzle,
       ...f.open,
       ...(mustache ? [layer('t', [flat(blob([[252, 368], [300, 356], [348, 368], [338, 384], [300, 376], [262, 384]], 0.45), pal.hair)])] : []),
       ...(glasses ? [glassesLayer(pal)] : []),
@@ -226,6 +297,7 @@ export function createCharacter(cfg) {
       ];
     };
     const torso = [
+      animalTail(tail, pal),
       ...(wings ? [
         piece(blob([[240, 480], [90, 410], [80, 520], [210, 560]], 0.5), C.white, { f: 'p0', op: 0.72 }),
         piece(blob([[360, 480], [510, 410], [520, 520], [390, 560]], 0.5), C.white, { f: 'p0', op: 0.72 }),
