@@ -36,7 +36,9 @@ export function createSet(cfg) {
     layers: [
       place(0.15, far),
       place(0.45, mid),
-      { depth: 1, items: [...ground, ...near] },
+      { depth: 1, items: ground },
+      { actors: true, depth: 1 },
+      ...(near.length ? [place(1.08, near)] : []),
     ],
   };
 }

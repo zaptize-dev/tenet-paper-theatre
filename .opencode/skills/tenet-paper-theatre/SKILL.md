@@ -148,6 +148,7 @@ export const set = {
     at(0.2, [{ el: 'el-sun', x: 2800, y: 320, w: 300 }, { el: 'el-hills-spring', x: 1900, y: 1640, w: 3800 }]),
     at(0.5, [{ el: 'el-oak-blossom', x: 680, y: 1700, w: 680 }, { el: 'el-gazebo', x: 3060, y: 1700, w: 640 }]),
     { depth: 1, items: [{ el: 'el-gnd-meadow', x: 950, y: 2000, w: 2000 }, { el: 'el-gnd-meadow', x: 2850, y: 2000, w: 2000 }] },
+    { actors: true, depth: 1 },
   ],
 };
 ```

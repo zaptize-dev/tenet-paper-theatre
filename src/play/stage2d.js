@@ -183,7 +183,13 @@ export class StageSet {
       g.fillStyle = grad;
     } else g.fillStyle = d.sky;
     if (d.sky != null && d.sky !== 'transparent') g.fillRect(0, 0, canvas.width, canvas.height);
+    const hasDefaultActorsLayer = d.layers.some((l) => l.actors && !l.name);
+    let drewDefaultActors = false;
     for (const layer of d.layers) {
+      if (!hasDefaultActorsLayer && !drewDefaultActors && !layer.actors && (layer.depth ?? 1) > 1) {
+        drawActors?.(viewMatrix(canvas, cam, 1), undefined);
+        drewDefaultActors = true;
+      }
       if (layer.actors) { drawActors?.(viewMatrix(canvas, cam, layer.depth ?? 1), layer.name); continue; }
       const V = viewMatrix(canvas, cam, layer.depth ?? 1);
       for (const it of layer.items) {
@@ -224,6 +230,9 @@ export class StageSet {
         }
         it._sprite.draw(g, V, { x, y, w: it.w, anchor: it.anchor ?? [0.5, 1], rot, flip: it.flip, alpha, sx, sy });
       }
+    }
+    if (!hasDefaultActorsLayer && !drewDefaultActors) {
+      drawActors?.(viewMatrix(canvas, cam, 1), undefined);
     }
   }
 }

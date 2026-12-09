@@ -50,10 +50,19 @@ export const filesApi = () => ({
       }
     });
     server.middlewares.use('/api/files', (req, res) => {
-      const ls = (dir) => (existsSync(dir) ? readdirSync(dir).filter((n) => n.endsWith('.mjs')).map((n) => n.replace(/\.mjs$/, '')).sort() : []);
+      const u = new URL(req.url ?? '/', 'http://localhost');
+      const proj = u.searchParams.get('project') || '';
+      const ls = (dir, suffix = '.mjs') => (existsSync(dir) ? readdirSync(dir).filter((n) => n.endsWith(suffix)).map((n) => n.slice(0, -suffix.length)).sort() : []);
+      let projectCast = [], projectSets = [], projectVoices = [];
+      if (proj && !proj.includes('..')) {
+        const base = resolve(proj);
+        projectCast = ls(resolve(base, 'cast'));
+        projectSets = ls(resolve(base, 'sets'));
+        projectVoices = [...new Set([...ls(base, '.voice.json'), ...ls(resolve(base, 'films'), '.voice.json')])];
+      }
       res.setHeader('content-type', 'application/json; charset=utf-8');
       res.setHeader('cache-control', 'no-store');
-      res.end(JSON.stringify({ cast: ls('tools/paper/cast'), sets: ls('tools/paper/sets'), elements: ls('tools/paper/elements'), films: ls('universe/films') }));
+      res.end(JSON.stringify({ cast: ls('tools/paper/cast'), sets: ls('tools/paper/sets'), elements: ls('tools/paper/elements'), films: ls('universe/films'), projectCast, projectSets, projectVoices }));
     });
   },
 });
