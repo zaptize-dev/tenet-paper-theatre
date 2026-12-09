@@ -27,9 +27,17 @@ await ensureFilmServer();
 const browser = await launchBrowser();
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
-  page.on('pageerror', (e) => console.log('[pageerror]', e.message));
+  let fatalReject = null;
+  const fatalPromise = new Promise((_, rej) => { fatalReject = rej; });
+  page.on('pageerror', (e) => {
+    console.error('[pageerror]', e.message);
+    if (fatalReject) fatalReject(new Error(`Page JS error while loading '${filmId}': ${e.message}`));
+  });
   await page.goto(`http://localhost:${process.env.FILM_PORT ?? 5184}/play.html?story=${filmId}&style=${style}&film=1&w=${width}${tall ? '&ratio=9:16' : ''}${projParam}`);
-  await page.waitForFunction(() => window.play && window.play.ready, null, { timeout: 1200000 });
+  await Promise.race([
+    page.waitForFunction(() => window.play && window.play.ready, null, { timeout: 45000 }),
+    fatalPromise,
+  ]);
   const dur = await page.evaluate(() => window.play.duration);
   const n = Math.round(dur * Number(fps));
   const t0 = Date.now();

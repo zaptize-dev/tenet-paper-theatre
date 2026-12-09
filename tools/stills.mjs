@@ -26,11 +26,23 @@ const browser = await launchBrowser();
 try {
   const page = await browser.newPage({ viewport: { width: w, height: h } });
   const errs = [];
-  page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
-  page.on('pageerror', (e) => errs.push(e.message));
+  let fatalReject = null;
+  const fatalPromise = new Promise((_, rej) => { fatalReject = rej; });
+  page.on('console', (m) => {
+    if (m.type() === 'error') {
+      errs.push(m.text());
+    }
+  });
+  page.on('pageerror', (e) => {
+    errs.push(e.message);
+    if (fatalReject) fatalReject(new Error(`Page JS error while loading '${scene}': ${e.message}`));
+  });
   const t0 = Date.now();
   await page.goto(`http://localhost:${process.env.FILM_PORT ?? 5184}/play.html?story=${scene.replace('story:', '')}&style=${style}&film=1&w=${w}${tall ? '&ratio=9:16' : ''}${projParam}`);
-  await page.waitForFunction(() => window.play && window.play.ready, null, { timeout: 120000 }).catch(() => {});
+  await Promise.race([
+    page.waitForFunction(() => window.play && window.play.ready, null, { timeout: 30000 }),
+    fatalPromise,
+  ]);
   console.log('load ms', Date.now() - t0);
   for (const t of times.map(Number)) {
     const ms = await page.evaluate((t) => { const a = performance.now(); window.play.render(t); return performance.now() - a; }, t);
@@ -39,4 +51,7 @@ try {
     console.log(f, `${ms.toFixed(1)} ms`);
   }
   if (errs.length) console.log('ERRORS:', errs.slice(0, 6).join('\n'));
+} catch (err) {
+  console.error('STILLS_ERROR:', err.message);
+  process.exitCode = 1;
 } finally { await browser.close(); }

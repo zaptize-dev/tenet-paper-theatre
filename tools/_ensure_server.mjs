@@ -1,6 +1,6 @@
 // Ensures the Vite filming server (port 5184) is running before stills.mjs or film.mjs connects.
 import { spawn } from 'node:child_process';
-import { openSync } from 'node:fs';
+import { closeSync, openSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -24,6 +24,7 @@ export async function ensureFilmServer(port = Number(process.env.FILM_PORT ?? 51
     detached: true,
     stdio: ['ignore', logFd, logFd],
   });
+  try { closeSync(logFd); } catch {}
   child.unref();
 
   const deadline = Date.now() + 25_000;
