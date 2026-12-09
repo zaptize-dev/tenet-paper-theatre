@@ -1,0 +1,3 @@
+// Auto-registered stage set: Museu de História
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"museum-hall","name":"Museu de História","sky":[[0,"#dce8f2"],[1200,"#c8dae8"],[2000,"#a8bfd4"]],"far":[{"el":"el-wall-stone","x":950,"y":1760,"w":2000},{"el":"el-wall-stone","x":2850,"y":1760,"w":2000}],"mid":[{"el":"el-museum","x":1900,"y":1700,"w":860},{"el":"el-park-statue","x":840,"y":1720,"w":280},{"el":"el-world-map","x":3020,"y":1260,"w":580}],"ground":[{"el":"el-gnd-marble","x":950,"y":2000,"w":2000},{"el":"el-gnd-marble","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-knight-armor","x":640,"y":1760,"w":260},{"el":"el-treasure-chest","x":3220,"y":1760,"w":300}]});

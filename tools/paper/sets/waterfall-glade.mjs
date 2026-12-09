@@ -1,0 +1,3 @@
+// Auto-registered stage set: Clareira da Cachoeira
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"waterfall-glade","name":"Clareira da Cachoeira","sky":[[0,"#1976d2"],[600,"#42a5f5"],[1250,"#90caf9"],[2000,"#66bb6a"]],"far":[{"el":"el-mountains-green","x":1900,"y":1580,"w":3800}],"mid":[{"el":"el-waterfall","x":1900,"y":1660,"w":680},{"el":"el-pine-tree","x":640,"y":1680,"w":520},{"el":"el-pine-tree","x":3160,"y":1680,"w":520}],"ground":[{"el":"el-gnd-grass","x":950,"y":2000,"w":2000},{"el":"el-gnd-grass","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-boulder-moss","x":760,"y":1760,"w":360},{"el":"el-pond-lily","x":1900,"y":1840,"w":860},{"el":"el-fern-green","x":3200,"y":1760,"w":260}]});

@@ -1,0 +1,3 @@
+// Auto-registered stage set: Feira da Vila
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"village-market","name":"Feira da Vila","sky":[[0,"#1976d2"],[600,"#42a5f5"],[1250,"#90caf9"],[2000,"#66bb6a"]],"far":[{"el":"el-cloud","x":980,"y":320,"w":420},{"el":"el-hz-village","x":1900,"y":1620,"w":3800}],"mid":[{"el":"el-cottage-red","x":640,"y":1700,"w":620},{"el":"el-cottage-teal","x":3180,"y":1700,"w":620}],"ground":[{"el":"el-gnd-cobble","x":950,"y":2000,"w":2000},{"el":"el-gnd-cobble","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-stall-amber","x":1040,"y":1760,"w":460},{"el":"el-stall-teal","x":2780,"y":1760,"w":460},{"el":"el-wood-cart","x":1900,"y":1760,"w":360}]});

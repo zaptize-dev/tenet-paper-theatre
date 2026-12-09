@@ -1,0 +1,3 @@
+// Auto-registered stage set: Bosque de Outono
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"autumn-woods","name":"Bosque de Outono","sky":[[0,"#4a148c"],[480,"#c62828"],[1050,"#ef6c00"],[1550,"#ffca28"],[2000,"#5d4037"]],"far":[{"el":"el-sun-set","x":1900,"y":980,"w":560},{"el":"el-hills-autumn","x":1900,"y":1650,"w":3800}],"mid":[{"el":"el-oak-autumn","x":740,"y":1720,"w":720},{"el":"el-birch-autumn","x":3080,"y":1720,"w":520}],"ground":[{"el":"el-gnd-earth","x":950,"y":2000,"w":2000},{"el":"el-gnd-earth","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-bush-autumn","x":540,"y":1760,"w":360},{"el":"el-pumpkin","x":3260,"y":1760,"w":220},{"el":"el-autumn-leaves","x":1900,"y":1120,"w":460}]});

@@ -1,0 +1,3 @@
+// Auto-registered stage set: Superfície Lunar
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"moon-surface","name":"Superfície Lunar","sky":[[0,"#090d1a"],[900,"#151c38"],[2000,"#1d1838"]],"far":[{"el":"el-stars-night","x":1900,"y":800,"w":3800},{"el":"el-planet-earth","x":2780,"y":560,"w":460}],"mid":[{"el":"el-asteroid-grey","x":860,"y":640,"w":240},{"el":"el-satellite","x":1900,"y":480,"w":440}],"ground":[{"el":"el-moon-ground","x":950,"y":2000,"w":2000},{"el":"el-moon-ground","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-lunar-lander","x":820,"y":1760,"w":460},{"el":"el-flag-moon","x":2980,"y":1760,"w":240}]});

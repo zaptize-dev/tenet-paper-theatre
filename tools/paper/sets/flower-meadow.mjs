@@ -1,0 +1,3 @@
+// Auto-registered stage set: Campo de Flores
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"flower-meadow","name":"Campo de Flores","sky":[[0,"#1976d2"],[600,"#42a5f5"],[1250,"#90caf9"],[2000,"#66bb6a"]],"far":[{"el":"el-sun","x":860,"y":340,"w":300},{"el":"el-rainbow","x":1900,"y":1200,"w":1500}],"mid":[{"el":"el-hills-spring","x":1900,"y":1650,"w":3800}],"ground":[{"el":"el-gnd-meadow","x":950,"y":2000,"w":2000},{"el":"el-gnd-meadow","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-daisy-pink","x":660,"y":1760,"w":150},{"el":"el-tulip-red","x":1020,"y":1760,"w":140},{"el":"el-rose-red","x":2880,"y":1760,"w":150},{"el":"el-sunflower","x":3260,"y":1760,"w":170}]});

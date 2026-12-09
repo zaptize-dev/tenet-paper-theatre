@@ -1,0 +1,3 @@
+// Auto-registered stage set: Festa no Jardim
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"party-garden","name":"Festa no Jardim","sky":[[0,"#1976d2"],[600,"#42a5f5"],[1250,"#90caf9"],[2000,"#66bb6a"]],"far":[{"el":"el-sun","x":2860,"y":320,"w":300},{"el":"el-bunting-flags","x":1900,"y":540,"w":1400}],"mid":[{"el":"el-gazebo","x":1900,"y":1700,"w":680},{"el":"el-hedge-green","x":680,"y":1720,"w":480},{"el":"el-hedge-green","x":3120,"y":1720,"w":480}],"ground":[{"el":"el-gnd-meadow","x":950,"y":2000,"w":2000},{"el":"el-gnd-meadow","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-cake-strawberry","x":1900,"y":1760,"w":280},{"el":"el-balloons-party","x":740,"y":1720,"w":320},{"el":"el-gift-red","x":3120,"y":1760,"w":220}]});

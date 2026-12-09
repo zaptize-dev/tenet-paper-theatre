@@ -1,14 +1,14 @@
 # Catálogo Completo de Assets — `tenet-paper-theatre`
 
-Total: **1266 elementos SVG (`el-*`)** · **38 cenários (`sets`)** · **34 personagens (`cast`)**
+Total: **1266 elementos SVG (`el-*`)** · **78 cenários (`sets`)** · **74 personagens (`cast`)**
 
-> **Regra de ouro:** Escolha direto os IDs abaixo para montar seus cenários (`sets/<id>.mjs`) e roteiros (`<id>.mjs`). **NÃO leia nem copie arquivos de `tools/paper/elements/*.mjs`**. Use este catálogo diretamente.
+> **Regra de ouro:** Escolha direto os IDs abaixo para montar seus roteiros (`<id>.mjs`) ou cenários (`sets/<id>.mjs`). **NÃO crie `cast/*.mjs` nem `elements/*.mjs`** e **NÃO leia arquivos de `tools/paper/elements/*.mjs`**. Use este catálogo diretamente.
 
-## Personagens Prontos (`cast` · 34)
-beetle, cat, duckling, emperor, field-mouse, flower-prince, gerda, goblin, grandmother, hen, kai, little-boy, match-girl, mermaid-girl, minister, mole, mother-duck, old-queen, paper-dancer, prince, princess, rat, reindeer, robber-girl, sea-king, sea-witch, snow-queen, swallow, swan, swindler, thumbelina, tin-soldier, toad, yellow-duckling
+## Personagens Prontos (`cast` · 74)
+alien, artist, astronaut, beast, beetle, belle, boy-curious, builder, cat, chef, detective, dino-kid, doctor, duckling, elf, emperor, explorer, fairy, farmer, field-mouse, firefighter, flower-prince, gardener, genie, gerda, girl-curious, goblin, grandmother, grandpa, hen, kai, king, knight, little-boy, match-girl, mermaid-girl, mermaid-prince, minister, mole, mother-duck, musician, ninja, old-queen, paper-dancer, pilot, pirate, prince, princess, queen, rat, reindeer, robber-girl, robot, scientist, sea-king, sea-witch, snow-explorer, snow-queen, space-kid, storyteller, superhero, superheroine, swallow, swan, swindler, teacher, teen-boy, teen-girl, thumbelina, tin-soldier, toad, witch-good, wizard, yellow-duckling
 
-## Cenários Prontos (`sets` · 38)
-autumn-field, bonfire-night, castle-gate-rain, coral-cave, farmyard, fireplace, fish-belly, flower-kingdom, foggy-sea, grandma-kitchen, gutter-stream, ice-palace, lily-pond, mole-tunnel, old-hut, palace-terrace-night, paper-stage, parade-street, reed-marsh, robber-camp, rooftop-roses, royal-bedroom, sea-surface-night, seabed-garden, shore-palace, snowy-harbour, snowy-square, snowy-street, spring-garden, storm-sea, throne-hall, toy-room, vision-feast, vision-stove, walnut-windowsill, weaving-room, winter-lake, witch-cave
+## Cenários Prontos (`sets` · 78)
+amusement-park, art-studio, autumn-field, autumn-woods, bakery-street, bamboo-grove, bonfire-night, campground-night, castle-courtyard, castle-gate-rain, castle-library, classroom, coral-cave, countryside-barn, cozy-kitchen, cozy-living-room, desert-oases, enchanted-forest, farmyard, fireplace, fish-belly, flower-kingdom, flower-meadow, foggy-sea, grand-ballroom, grandma-kitchen, gutter-stream, harbor-lighthouse, ice-palace, kids-bedroom, library-study, lily-pond, magic-tower, mars-colony, modern-city-day, modern-city-night, mole-tunnel, moon-surface, mountain-valley, museum-hall, observatory, old-hut, palace-terrace-night, paper-stage, parade-street, park-picnic, party-garden, reed-marsh, robber-camp, rooftop-roses, royal-bedroom, science-lab, sea-surface-night, seabed-garden, shore-palace, snowy-harbour, snowy-square, snowy-street, space-cosmos, spring-garden, storm-sea, stormy-cliffs, sunny-meadow, sunset-bridge, throne-hall, toy-room, train-station, tropical-beach, village-market, vision-feast, vision-stove, volcano-island, walnut-windowsill, waterfall-glade, weaving-room, winter-lake, winter-wonderland, witch-cave
 
 ## Elementos SVG Reutilizáveis (`el-*`)
 

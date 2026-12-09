@@ -1,0 +1,3 @@
+// Auto-registered stage set: Espaço Sideral
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"space-cosmos","name":"Espaço Sideral","sky":[[0,"#090d1a"],[900,"#151c38"],[2000,"#1d1838"]],"far":[{"el":"el-stars-night","x":1900,"y":900,"w":3800},{"el":"el-nebula-plum","x":980,"y":680,"w":920},{"el":"el-nebula-gold","x":2860,"y":760,"w":880}],"mid":[{"el":"el-planet-saturn","x":920,"y":740,"w":660},{"el":"el-planet-earth","x":2760,"y":680,"w":480},{"el":"el-comet","x":1900,"y":460,"w":520}],"ground":[{"el":"el-gnd-moon","x":950,"y":2000,"w":2000},{"el":"el-gnd-moon","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-rocket-red","x":640,"y":1760,"w":380},{"el":"el-mars-rover","x":3080,"y":1760,"w":420}]});

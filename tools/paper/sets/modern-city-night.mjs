@@ -1,0 +1,3 @@
+// Auto-registered stage set: Cidade Moderna (Noite)
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"modern-city-night","name":"Cidade Moderna (Noite)","sky":[[0,"#0b1533"],[650,"#162c5c"],[1350,"#24427a"],[2000,"#1b2838"]],"far":[{"el":"el-moon-crescent","x":2880,"y":340,"w":260},{"el":"el-skyline-night","x":1900,"y":1560,"w":3800}],"mid":[{"el":"el-clock-tower","x":660,"y":1700,"w":380},{"el":"el-apt-plum","x":3180,"y":1680,"w":480}],"ground":[{"el":"el-gnd-road","x":950,"y":2000,"w":2000},{"el":"el-gnd-road","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-taxi","x":760,"y":1820,"w":340},{"el":"el-street-lamp","x":3260,"y":1760,"w":180}]});

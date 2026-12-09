@@ -1,0 +1,3 @@
+// Auto-registered stage set: Penhasco na Tempestade
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"stormy-cliffs","name":"Penhasco na Tempestade","sky":[[0,"#1e293b"],[650,"#334155"],[1350,"#475569"],[2000,"#1e3a4c"]],"far":[{"el":"el-cloud-storm","x":960,"y":340,"w":540},{"el":"el-lightning","x":2680,"y":580,"w":320}],"mid":[{"el":"el-mountains-sunset","x":1900,"y":1620,"w":3800}],"ground":[{"el":"el-gnd-stone","x":950,"y":2000,"w":2000},{"el":"el-gnd-stone","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-dead-tree","x":660,"y":1760,"w":480},{"el":"el-boulder-grey","x":3180,"y":1760,"w":380}]});

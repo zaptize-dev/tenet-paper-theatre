@@ -1,0 +1,3 @@
+// Auto-registered stage set: Observatório
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"observatory","name":"Observatório","sky":[[0,"#0b1533"],[650,"#162c5c"],[1350,"#24427a"],[2000,"#1b2838"]],"far":[{"el":"el-stars-night","x":1900,"y":900,"w":3800},{"el":"el-moon-crescent","x":2800,"y":420,"w":320}],"mid":[{"el":"el-constellation","x":900,"y":620,"w":580},{"el":"el-galaxy-spiral","x":2200,"y":540,"w":560}],"ground":[{"el":"el-gnd-stone","x":950,"y":2000,"w":2000},{"el":"el-gnd-stone","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-telescope","x":1120,"y":1760,"w":460},{"el":"el-globe","x":2940,"y":1760,"w":300},{"el":"el-book-stack","x":3280,"y":1760,"w":260}]});

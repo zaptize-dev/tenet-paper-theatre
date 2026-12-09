@@ -1,0 +1,3 @@
+// Auto-registered stage set: Acampamento Noturno
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"campground-night","name":"Acampamento Noturno","sky":[[0,"#0b1533"],[650,"#162c5c"],[1350,"#24427a"],[2000,"#1b2838"]],"far":[{"el":"el-moon","x":2860,"y":380,"w":280},{"el":"el-stars-night","x":1900,"y":780,"w":3800}],"mid":[{"el":"el-forest-pine-dark","x":640,"y":1700,"w":540},{"el":"el-forest-pine-dark","x":3180,"y":1700,"w":540}],"ground":[{"el":"el-gnd-night","x":950,"y":2000,"w":2000},{"el":"el-gnd-night","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-camp-tent","x":760,"y":1760,"w":540},{"el":"el-forest-campfire","x":1900,"y":1760,"w":280},{"el":"el-firefly-cluster","x":2820,"y":1320,"w":360}]});

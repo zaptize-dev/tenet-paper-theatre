@@ -1,0 +1,3 @@
+// Auto-registered stage set: Prado Ensolarado
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"sunny-meadow","name":"Prado Ensolarado","sky":[[0,"#1976d2"],[600,"#42a5f5"],[1250,"#90caf9"],[2000,"#66bb6a"]],"far":[{"el":"el-sun","x":2800,"y":320,"w":320},{"el":"el-cloud","x":880,"y":340,"w":460},{"el":"el-rainbow","x":1900,"y":1200,"w":1600}],"mid":[{"el":"el-hills-spring","x":1900,"y":1680,"w":3800}],"ground":[{"el":"el-meadow-ground","x":950,"y":2000,"w":2000},{"el":"el-meadow-ground","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-tree-apple","x":540,"y":1760,"w":580},{"el":"el-sunflower-tall","x":3240,"y":1760,"w":220},{"el":"el-daisy-red","x":960,"y":1760,"w":130},{"el":"el-daisy-amber","x":2820,"y":1760,"w":130}]});

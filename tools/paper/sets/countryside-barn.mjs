@@ -1,0 +1,3 @@
+// Auto-registered stage set: Fazenda Alegre
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"countryside-barn","name":"Fazenda Alegre","sky":[[0,"#1976d2"],[600,"#42a5f5"],[1250,"#90caf9"],[2000,"#66bb6a"]],"far":[{"el":"el-sun","x":2900,"y":320,"w":300},{"el":"el-hills-spring","x":1900,"y":1620,"w":3800}],"mid":[{"el":"el-barn-red","x":820,"y":1720,"w":740},{"el":"el-windmill","x":3120,"y":1720,"w":540}],"ground":[{"el":"el-gnd-grass","x":950,"y":2000,"w":2000},{"el":"el-gnd-grass","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-wooden-fence","x":1900,"y":1760,"w":820},{"el":"el-cow","x":2800,"y":1760,"w":320},{"el":"el-sheep","x":640,"y":1760,"w":240}]});

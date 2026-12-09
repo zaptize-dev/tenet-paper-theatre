@@ -1,0 +1,3 @@
+// Auto-registered stage set: Ateliê de Arte
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"art-studio","name":"Ateliê de Arte","sky":[[0,"#f5ead6"],[1200,"#efe0c4"],[2000,"#d8c29d"]],"far":[{"el":"el-wall-cream","x":950,"y":1760,"w":2000},{"el":"el-wall-cream","x":2850,"y":1760,"w":2000}],"mid":[{"el":"el-window-sunny","x":860,"y":1200,"w":440},{"el":"el-frame-sunset","x":2980,"y":1120,"w":380}],"ground":[{"el":"el-floor-oak","x":950,"y":2000,"w":2000},{"el":"el-floor-oak","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-easel","x":1120,"y":1760,"w":380},{"el":"el-paint-palette","x":2920,"y":1760,"w":260}]});

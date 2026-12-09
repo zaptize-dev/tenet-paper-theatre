@@ -1,0 +1,3 @@
+// Auto-registered stage set: Pátio do Castelo
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"castle-courtyard","name":"Pátio do Castelo","sky":[[0,"#1976d2"],[600,"#42a5f5"],[1250,"#90caf9"],[2000,"#66bb6a"]],"far":[{"el":"el-mountains-snow","x":1900,"y":1560,"w":3800}],"mid":[{"el":"el-castle-tower-gold","x":720,"y":1720,"w":440},{"el":"el-castle-tower-gold","x":3080,"y":1720,"w":440},{"el":"el-stone-archway","x":1900,"y":1720,"w":680}],"ground":[{"el":"el-gnd-stone","x":950,"y":2000,"w":2000},{"el":"el-gnd-stone","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-rose-bush","x":640,"y":1760,"w":320},{"el":"el-rose-bush","x":3160,"y":1760,"w":320},{"el":"el-royal-carpet","x":1900,"y":1860,"w":1200}]});

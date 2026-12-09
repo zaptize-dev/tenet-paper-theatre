@@ -1,6 +1,9 @@
 ---
 name: tenet-paper-theatre
 description: Teatro de Papel TeneT (Paper Theatre PT-BR): motor 2D de animação em recorte de papel com catálogo vetorial reutilizável, suporte a cenários e personagens customizados no projeto, direção cinematográfica separada para 9:16 e 16:9, narração nativa em PT-BR via gen-tts (Gradium Phonon) com trilha dinâmica por cena e renderização frame-a-frame em MP4. Use para histórias originais, contos ou vídeos educativos infantis em qualidade premium.
+blocked_writes: cast/*.mjs, elements/*.mjs
+blocked_raw_svg_in: sets/*.mjs
+blocked_internal_reads: tools/paper/elements/, tools/paper/cast/, src/play/
 ---
 
 # Teatro de Papel TeneT (`tenet-paper-theatre`) — Manual de Direção 10/10

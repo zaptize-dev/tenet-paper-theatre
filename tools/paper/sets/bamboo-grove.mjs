@@ -1,0 +1,3 @@
+// Auto-registered stage set: Bosque de Bambu
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"bamboo-grove","name":"Bosque de Bambu","sky":[[0,"#1976d2"],[600,"#42a5f5"],[1250,"#90caf9"],[2000,"#66bb6a"]],"far":[{"el":"el-fog-bank","x":1900,"y":1120,"w":2200}],"mid":[{"el":"el-bamboo-clump","x":640,"y":1720,"w":420},{"el":"el-bamboo-clump","x":3160,"y":1720,"w":420},{"el":"el-pagoda","x":1900,"y":1680,"w":620}],"ground":[{"el":"el-gnd-moss","x":950,"y":2000,"w":2000},{"el":"el-gnd-moss","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-fern-teal","x":880,"y":1760,"w":260},{"el":"el-boulder-moss","x":2980,"y":1760,"w":320}]});

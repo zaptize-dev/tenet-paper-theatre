@@ -1,0 +1,3 @@
+// Auto-registered stage set: Vale das Montanhas
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"mountain-valley","name":"Vale das Montanhas","sky":[[0,"#1976d2"],[600,"#42a5f5"],[1250,"#90caf9"],[2000,"#66bb6a"]],"far":[{"el":"el-sun-plain","x":860,"y":340,"w":300},{"el":"el-mountains-snow","x":1900,"y":1600,"w":3800}],"mid":[{"el":"el-pine-cluster","x":680,"y":1700,"w":780},{"el":"el-pine-cluster","x":3140,"y":1700,"w":780}],"ground":[{"el":"el-gnd-meadow","x":950,"y":2000,"w":2000},{"el":"el-gnd-meadow","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-camp-tent","x":680,"y":1760,"w":520},{"el":"el-forest-campfire","x":1160,"y":1760,"w":240},{"el":"el-boulder-grey","x":3280,"y":1760,"w":340}]});

@@ -1,0 +1,3 @@
+// Auto-registered stage set: Oásis no Deserto
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"desert-oases","name":"Oásis no Deserto","sky":[[0,"#4a148c"],[480,"#c62828"],[1050,"#ef6c00"],[1550,"#ffca28"],[2000,"#5d4037"]],"far":[{"el":"el-sun-corona","x":2780,"y":420,"w":420},{"el":"el-hills-desert","x":1900,"y":1640,"w":3800}],"mid":[{"el":"el-pyramid","x":980,"y":1680,"w":880},{"el":"el-palm-tree","x":3060,"y":1720,"w":540}],"ground":[{"el":"el-gnd-sand","x":950,"y":2000,"w":2000},{"el":"el-gnd-sand","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-cactus-saguaro","x":580,"y":1760,"w":280},{"el":"el-lake-calm","x":2640,"y":1840,"w":940}]});

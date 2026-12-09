@@ -1,0 +1,3 @@
+// Auto-registered stage set: Torre Mágica
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"magic-tower","name":"Torre Mágica","sky":[[0,"#0b1533"],[650,"#162c5c"],[1350,"#24427a"],[2000,"#1b2838"]],"far":[{"el":"el-wall-night","x":950,"y":1760,"w":2000},{"el":"el-wall-night","x":2850,"y":1760,"w":2000}],"mid":[{"el":"el-stained-glass-rose","x":1900,"y":1240,"w":460},{"el":"el-magic-mirror-gold","x":880,"y":1520,"w":340}],"ground":[{"el":"el-gnd-stone","x":950,"y":2000,"w":2000},{"el":"el-gnd-stone","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-crystal-ball","x":1900,"y":1760,"w":260},{"el":"el-spellbook-plum","x":2960,"y":1760,"w":260},{"el":"el-cauldron-iron","x":740,"y":1760,"w":280}]});

@@ -1,0 +1,3 @@
+// Auto-registered stage set: Vale Nevado
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"winter-wonderland","name":"Vale Nevado","sky":[[0,"#0b1533"],[650,"#162c5c"],[1350,"#24427a"],[2000,"#1b2838"]],"far":[{"el":"el-aurora-curtain","x":1900,"y":580,"w":2400},{"el":"el-mountains-snow","x":1900,"y":1580,"w":3800}],"mid":[{"el":"el-pine-snow","x":640,"y":1700,"w":540},{"el":"el-pine-snow","x":3180,"y":1700,"w":540}],"ground":[{"el":"el-gnd-snow","x":950,"y":2000,"w":2000},{"el":"el-gnd-snow","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-igloo","x":780,"y":1760,"w":540},{"el":"el-winter-snowman","x":3080,"y":1760,"w":260}]});

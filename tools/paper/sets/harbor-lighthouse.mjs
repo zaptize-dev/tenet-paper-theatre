@@ -1,0 +1,3 @@
+// Auto-registered stage set: Porto e Farol
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"harbor-lighthouse","name":"Porto e Farol","sky":[[0,"#1976d2"],[600,"#42a5f5"],[1250,"#90caf9"],[2000,"#66bb6a"]],"far":[{"el":"el-cloud","x":960,"y":320,"w":420},{"el":"el-sea-calm","x":1900,"y":1620,"w":3800}],"mid":[{"el":"el-lighthouse","x":740,"y":1720,"w":440},{"el":"el-boat-red","x":2980,"y":1620,"w":420}],"ground":[{"el":"el-gnd-stone","x":950,"y":2000,"w":2000},{"el":"el-gnd-stone","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-barrel-wood","x":520,"y":1760,"w":180},{"el":"el-anchor","x":3340,"y":1760,"w":200}]});

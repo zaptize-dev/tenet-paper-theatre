@@ -1,0 +1,3 @@
+// Auto-registered stage set: Sala Aconchegante
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"cozy-living-room","name":"Sala Aconchegante","sky":[[0,"#f5ead6"],[1200,"#efe0c4"],[2000,"#d8c29d"]],"far":[{"el":"el-wall-wood","x":950,"y":1760,"w":2000},{"el":"el-wall-wood","x":2850,"y":1760,"w":2000}],"mid":[{"el":"el-window-sunny","x":960,"y":1220,"w":440},{"el":"el-bookshelf-wood","x":3040,"y":1700,"w":460},{"el":"el-frame-mountain","x":1900,"y":920,"w":380}],"ground":[{"el":"el-floor-oak","x":950,"y":2000,"w":2000},{"el":"el-floor-oak","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-sofa-teal","x":1900,"y":1760,"w":720},{"el":"el-plant-monstera","x":640,"y":1760,"w":260},{"el":"el-rug-coral","x":1900,"y":1860,"w":960}]});

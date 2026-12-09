@@ -1,0 +1,3 @@
+// Auto-registered stage set: Cidade Moderna (Dia)
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"modern-city-day","name":"Cidade Moderna (Dia)","sky":[[0,"#1976d2"],[600,"#42a5f5"],[1250,"#90caf9"],[2000,"#66bb6a"]],"far":[{"el":"el-sun","x":2940,"y":300,"w":280},{"el":"el-skyline-day","x":1900,"y":1560,"w":3800}],"mid":[{"el":"el-apt-tall","x":640,"y":1680,"w":480},{"el":"el-apt-mint","x":3180,"y":1680,"w":480}],"ground":[{"el":"el-gnd-road","x":950,"y":2000,"w":2000},{"el":"el-gnd-road","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-bus-stop","x":680,"y":1760,"w":380},{"el":"el-traffic-light","x":3240,"y":1760,"w":170},{"el":"el-car-red","x":1200,"y":1820,"w":340}]});

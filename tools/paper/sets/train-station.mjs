@@ -1,0 +1,3 @@
+// Auto-registered stage set: Estação de Trem
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"train-station","name":"Estação de Trem","sky":[[0,"#1976d2"],[600,"#42a5f5"],[1250,"#90caf9"],[2000,"#66bb6a"]],"far":[{"el":"el-hills-spring","x":1900,"y":1620,"w":3800}],"mid":[{"el":"el-clock-tower","x":740,"y":1680,"w":380},{"el":"el-bus-stop","x":3060,"y":1700,"w":540}],"ground":[{"el":"el-gnd-stone","x":950,"y":2000,"w":2000},{"el":"el-gnd-stone","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-train-engine","x":860,"y":1780,"w":560},{"el":"el-train-car-blue","x":1420,"y":1780,"w":520}]});

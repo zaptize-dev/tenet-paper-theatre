@@ -1,0 +1,3 @@
+// Auto-registered stage set: Biblioteca Moderna
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"library-study","name":"Biblioteca Moderna","sky":[[0,"#f5ead6"],[1200,"#efe0c4"],[2000,"#d8c29d"]],"far":[{"el":"el-wall-wood","x":950,"y":1760,"w":2000},{"el":"el-wall-wood","x":2850,"y":1760,"w":2000}],"mid":[{"el":"el-bookshelf-tall","x":720,"y":1720,"w":480},{"el":"el-bookshelf-tall","x":3080,"y":1720,"w":480},{"el":"el-window-sunny","x":1900,"y":1220,"w":440}],"ground":[{"el":"el-floor-oak","x":950,"y":2000,"w":2000},{"el":"el-floor-oak","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-dining-table-white","x":1900,"y":1760,"w":680},{"el":"el-laptop-slate","x":1860,"y":1580,"w":240},{"el":"el-plant-snake","x":3420,"y":1760,"w":240}]});

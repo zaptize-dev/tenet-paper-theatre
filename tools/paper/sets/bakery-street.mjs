@@ -1,0 +1,3 @@
+// Auto-registered stage set: Rua da Padaria
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"bakery-street","name":"Rua da Padaria","sky":[[0,"#1976d2"],[600,"#42a5f5"],[1250,"#90caf9"],[2000,"#66bb6a"]],"far":[{"el":"el-cloud","x":960,"y":320,"w":440},{"el":"el-skyline-day","x":1900,"y":1540,"w":3800}],"mid":[{"el":"el-shop-bakery","x":740,"y":1720,"w":620},{"el":"el-shop-cafe","x":3060,"y":1720,"w":620}],"ground":[{"el":"el-gnd-cobble","x":950,"y":2000,"w":2000},{"el":"el-gnd-cobble","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-park-bench","x":1900,"y":1760,"w":380},{"el":"el-bicycle-red","x":1120,"y":1760,"w":280},{"el":"el-mailbox-red","x":3460,"y":1760,"w":150}]});

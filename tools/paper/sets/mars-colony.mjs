@@ -1,0 +1,3 @@
+// Auto-registered stage set: Colônia em Marte
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"mars-colony","name":"Colônia em Marte","sky":[[0,"#4a148c"],[480,"#c62828"],[1050,"#ef6c00"],[1550,"#ffca28"],[2000,"#5d4037"]],"far":[{"el":"el-planet-jupiter","x":2860,"y":460,"w":420},{"el":"el-sun-corona","x":940,"y":420,"w":360}],"mid":[{"el":"el-canyon-mesa","x":1000,"y":1580,"w":820},{"el":"el-canyon-mesa","x":2960,"y":1580,"w":860}],"ground":[{"el":"el-mars-ground","x":950,"y":2000,"w":2000},{"el":"el-mars-ground","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-mars-rover","x":760,"y":1760,"w":440},{"el":"el-solar-panel","x":2980,"y":1760,"w":340},{"el":"el-rocket-teal","x":3360,"y":1760,"w":340}]});

@@ -1,0 +1,3 @@
+// Auto-registered stage set: Cozinha Aconchegante
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"cozy-kitchen","name":"Cozinha Aconchegante","sky":[[0,"#f5ead6"],[1200,"#efe0c4"],[2000,"#d8c29d"]],"far":[{"el":"el-wall-cream","x":950,"y":1760,"w":2000},{"el":"el-wall-cream","x":2850,"y":1760,"w":2000}],"mid":[{"el":"el-window-sunny","x":1900,"y":1180,"w":440},{"el":"el-wall-clock","x":980,"y":760,"w":220}],"ground":[{"el":"el-floor-tile","x":950,"y":2000,"w":2000},{"el":"el-floor-tile","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-kitchen-stove","x":760,"y":1760,"w":360},{"el":"el-fridge-cream","x":3140,"y":1760,"w":320},{"el":"el-dining-table","x":1900,"y":1760,"w":660},{"el":"el-teapot-gold","x":1860,"y":1580,"w":180}]});

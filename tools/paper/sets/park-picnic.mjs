@@ -1,0 +1,3 @@
+// Auto-registered stage set: Piquenique no Parque
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"park-picnic","name":"Piquenique no Parque","sky":[[0,"#1976d2"],[600,"#42a5f5"],[1250,"#90caf9"],[2000,"#66bb6a"]],"far":[{"el":"el-sun","x":2860,"y":320,"w":300},{"el":"el-hills-spring","x":1900,"y":1640,"w":3800}],"mid":[{"el":"el-oak-tree","x":640,"y":1700,"w":680},{"el":"el-city-fountain","x":3100,"y":1720,"w":520}],"ground":[{"el":"el-gnd-meadow","x":950,"y":2000,"w":2000},{"el":"el-gnd-meadow","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-picnic-basket","x":1180,"y":1760,"w":240},{"el":"el-park-bench","x":2760,"y":1760,"w":380},{"el":"el-balloons-party","x":3400,"y":1720,"w":280}]});

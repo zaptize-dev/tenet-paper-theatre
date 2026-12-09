@@ -1,0 +1,3 @@
+// Auto-registered stage set: Parque de Diversões
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"amusement-park","name":"Parque de Diversões","sky":[[0,"#1976d2"],[600,"#42a5f5"],[1250,"#90caf9"],[2000,"#66bb6a"]],"far":[{"el":"el-balloon-rainbow","x":880,"y":520,"w":320},{"el":"el-ferris-wheel","x":2920,"y":1580,"w":760}],"mid":[{"el":"el-carousel-tent","x":820,"y":1700,"w":680},{"el":"el-bunting-flags","x":1900,"y":540,"w":1400}],"ground":[{"el":"el-gnd-grass","x":950,"y":2000,"w":2000},{"el":"el-gnd-grass","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-icecream-berry","x":3320,"y":1760,"w":180},{"el":"el-balloons-party","x":520,"y":1740,"w":280}]});

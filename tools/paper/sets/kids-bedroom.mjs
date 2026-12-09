@@ -1,0 +1,3 @@
+// Auto-registered stage set: Quarto Infantil
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"kids-bedroom","name":"Quarto Infantil","sky":[[0,"#dce8f2"],[1200,"#c8dae8"],[2000,"#a8bfd4"]],"far":[{"el":"el-wall-rose","x":950,"y":1760,"w":2000},{"el":"el-wall-rose","x":2850,"y":1760,"w":2000}],"mid":[{"el":"el-window-starry","x":1900,"y":1160,"w":440},{"el":"el-bunting-flags","x":1900,"y":560,"w":1200}],"ground":[{"el":"el-floor-oak","x":950,"y":2000,"w":2000},{"el":"el-floor-oak","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-bed-teal","x":860,"y":1760,"w":660},{"el":"el-desk-wood","x":3020,"y":1760,"w":580},{"el":"el-study-lamp-amber","x":3180,"y":1560,"w":180}]});

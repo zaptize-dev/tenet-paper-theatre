@@ -1,0 +1,3 @@
+// Auto-registered stage set: Praia Tropical
+import { createSet } from "../_set_factory.mjs";
+export const set = createSet({"id":"tropical-beach","name":"Praia Tropical","sky":[[0,"#1976d2"],[600,"#42a5f5"],[1250,"#90caf9"],[2000,"#66bb6a"]],"far":[{"el":"el-sun","x":2880,"y":320,"w":320},{"el":"el-cloud","x":920,"y":320,"w":460}],"mid":[{"el":"el-sea-calm","x":1900,"y":1580,"w":3800},{"el":"el-sailboat-city","x":2860,"y":1460,"w":360}],"ground":[{"el":"el-gnd-sand","x":950,"y":2000,"w":2000},{"el":"el-gnd-sand","x":2850,"y":2000,"w":2000}],"near":[{"el":"el-palm-tree","x":540,"y":1760,"w":540},{"el":"el-umbrella-coral","x":3180,"y":1760,"w":340},{"el":"el-crab","x":1080,"y":1780,"w":180}]});
