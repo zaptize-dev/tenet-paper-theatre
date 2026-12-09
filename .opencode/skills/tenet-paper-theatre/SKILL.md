@@ -58,11 +58,10 @@ Você é um **Diretor de Animação 2D e Diretor de Arte Sênior**. Seu padrão 
 ### 2.1 · Proibição Absoluta de Cenários Vazios ou Desconexos
 - **`paper-stage` é TERMINANTEMENTE PROIBIDO** em qualquer vídeo final (é um fundo bege liso de teste sem cenário).
 - **NUNCA improvise com cenários que contradizem o texto**: por exemplo, nunca use `walnut-windowsill` (casca de noz) ou `flower-kingdom` (flor gigante) para representar ciência, escola, cidade, espaço ou fenômenos físicos.
-- **Consulte o catálogo antes de decidir**:
-  ```bash
-  ls "<SKILL_REPO_DIR>/tools/paper/cast" && ls "<SKILL_REPO_DIR>/tools/paper/sets"
-  ```
-- **CRIE CENÁRIOS SOB MEDIDA EM `sets/<id>.mjs` NO PROJETO ATIVO** sempre que o catálogo não tiver o cenário ou o céu exato que a história pede! O motor carrega `sets/<id>.mjs` (e `cast/<id>.mjs`) da pasta do projeto automaticamente com prioridade sobre o catálogo.
+- **Consulte `<SKILL_REPO_DIR>/CATALOG.md` antes de decidir (EM UMA ÚNICA LEITURA)**:
+  O catálogo traz **1.266 elementos SVG (`el-*`)**, **38 cenários (`sets`)** e **37 personagens (`cast`)** prontos com suas dimensões exatas!
+  **NUNCA abra `tools/paper/elements/*.mjs`, `tools/paper/cast/*.mjs` ou `src/play/*.js` com `sed`/`grep`**, e **NUNCA tente criar novos `elements/*.mjs` ou `cast/*.mjs` do zero** quando já existem itens compatíveis no `CATALOG.md`.
+- **Para compor cenários inéditos rapidamente**, crie apenas `<ACTIVE_PROJECT_DIR>/sets/<id>.mjs` posicionando os `el-*` do `CATALOG.md` (sobrepondo céu, horizonte, chão, prédios/árvores e props prontos). O motor carrega `sets/<id>.mjs` do projeto automaticamente com prioridade sobre o catálogo.
 
 ### 2.2 · Céu SEMPRE Colorido e Coerente em Ambientes Externos
 Todo cenário externo **DEVE** ter céu com cor rica, vibrante e coerente com o momento narrado (NUNCA céu bege, cinza lavado ou sem contraste):
