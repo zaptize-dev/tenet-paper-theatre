@@ -79,10 +79,25 @@ let scratch = null;
 
 function compileScene(scene, set, puppets, first = false) {
   const def = set.def, marks = def.marks ?? {};
-  const centre = [def.size[0] / 2, def.size[1] * 0.72];
+  const W = def.size[0], H = def.size[1];
+  const floorY = marks.centre?.[1] ?? marks.center?.[1] ?? marks.left?.[1] ?? marks.right?.[1] ?? Math.round(H * 0.88);
+  const centre = marks.centre ?? marks.center ?? [Math.round(W * 0.5), floorY];
+  const fallbackMarks = {
+    centre,
+    center: centre,
+    left: [Math.round(W * 0.28), floorY],
+    farLeft: [Math.round(W * 0.16), floorY],
+    right: [Math.round(W * 0.72), floorY],
+    farRight: [Math.round(W * 0.84), floorY],
+    enterLeft: [-260, floorY],
+    enterRight: [W + 260, floorY],
+  };
   const point = (p) => {
     if (Array.isArray(p)) return p;
-    if (typeof p === 'string' && marks[p]) return marks[p];
+    if (typeof p === 'string') {
+      if (marks[p]) return marks[p];
+      if (fallbackMarks[p]) return fallbackMarks[p];
+    }
     if (p != null) console.warn(`place "${def.name}" has no mark "${p}"`);
     return centre;
   };

@@ -1,6 +1,7 @@
 // Films a scene frame by frame (the scene is a function of time, so the result is exact).
 //   node tools/film.mjs <film id> <style> [width] [fps=30] [--ratio 9:16] [--project <dir>]
 import { launchBrowser } from './browser.mjs';
+import { ensureFilmServer } from './_ensure_server.mjs';
 import { mkdirSync, rmSync, writeFileSync, existsSync, renameSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import os from 'node:os';
@@ -22,6 +23,7 @@ rmSync(dir, { recursive: true, force: true });
 mkdirSync(dir, { recursive: true });
 const projParam = projectDir ? `&project=${encodeURIComponent(projectDir)}` : '';
 
+await ensureFilmServer();
 const browser = await launchBrowser();
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
