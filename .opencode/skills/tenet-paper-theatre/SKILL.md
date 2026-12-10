@@ -159,16 +159,14 @@ export const set = {
 
 1. **Ler Catálogo (`1` chamada)**: use `read_file` em `<SKILL_REPO_DIR>/CATALOG.md` para conferir os IDs exatos de `cast` (**113 personagens**, incluindo `red-hood`), `sets` (**79 cenários** com descrição visual, *marks* livres e avisos de primeiro plano, incluindo `cottage-bedroom`) e `el-*`. **Regra de coerência:** se a fala menciona um objeto-chave (cama, barco, castelo, lareira), escolha um cenário que realmente tenha esse objeto (ex.: `cottage-bedroom` tem cama e sem obstáculos; `grandma-kitchen` é cozinha com ganso na mesa e **não tem cama**).
 2. **Escrever Roteiro**: crie `<ACTIVE_PROJECT_DIR>/<id>.mjs` (e `sets/*.mjs` só se necessário) com `write_file`.
-3. **Gerar Vozes + Sincronia (`voice.mjs`) e Auditar 1 Still POR CENA (`stills.mjs` + `view_image`)**:
+3. **Gerar Vozes + Sincronia (`voice.mjs`) e Auditoria Visual Pré-Render (`stills.mjs` + `view_image`)**:
    ```bash
    cd "<SKILL_REPO_DIR>" && node tools/voice.mjs <id> --project "<ACTIVE_PROJECT_DIR>"
-   # Gere pelo menos 1 still para CADA cena do filme (use os tempos de início+2s de cada cena):
-   cd "<SKILL_REPO_DIR>" && node tools/stills.mjs story:<id> paper <id> 2 18 35 55 --project "<ACTIVE_PROJECT_DIR>"
+   # Gere pelo menos 1-2 stills para CADA cena do filme (início+2s e meio/clímax de cada cena):
+   cd "<SKILL_REPO_DIR>" && node tools/stills.mjs story:<id> paper <id> 2 8 18 26 35 45 --project "<ACTIVE_PROJECT_DIR>"
    ```
-   O `stills.mjs` valida automaticamente obstruções no console e imprime os caminhos gerados em `<ACTIVE_PROJECT_DIR>/shots/`. Inspecione **todas as cenas** com `view_image` antes do `film.mjs`:
-   - **Gate 1 (Sem obstrução)**: algum móvel, árvore, fogo, comida ou objeto está cobrindo o rosto/corpo de algum personagem? Se sim, corrija o `at`/`go.to` ou troque de cenário com `edit_file`.
-   - **Gate 2 (Coerência fala × imagem)**: os personagens e o cenário mostrados correspondem à frase narrada? Se sim, avance para o `film.mjs`.
-4. **Renderizar MP4 Final (`film.mjs`)**:
+   O `stills.mjs` valida automaticamente obstruções no console e imprime os caminhos gerados em `<ACTIVE_PROJECT_DIR>/shots/`. Inspecione **todas as cenas** em lotes de 4 imagens com `view_image`.
+4. **Renderizar MP4 Final (`film.mjs`) e Executar Ciclo Fechado de Avaliação Ultra-Criteriosa**:
    ```bash
    # Horizontal 16:9:
    cd "<SKILL_REPO_DIR>" && node tools/film.mjs story:<id> paper --project "<ACTIVE_PROJECT_DIR>"
@@ -176,3 +174,13 @@ export const set = {
    cd "<SKILL_REPO_DIR>" && node tools/film.mjs story:<id> paper --ratio 9:16 --project "<ACTIVE_PROJECT_DIR>"
    ```
    O MP4 final `48 kHz` fica salvo em `<ACTIVE_PROJECT_DIR>/<id>-paper[-tall].mp4`.
+   **Avaliação Obrigatória Pós-Render (funciona para QUALQUER tema/história/explicador):**
+   - Inspecione o `.mp4` final cobrindo **100% das cenas** via `view_image({ path: "<id>-paper.mp4", times: [t1, t2, t3, t4] })` em lotes de 4 timestamps.
+   - Avalie com rigor implacável e liste por cena (`APROVADO` ou `REPROVADO`) os 6 critérios universais:
+     1. **Obstrução e Camadas**: algum móvel, cenário, fogo, árvore ou outro elemento cobre o rosto/corpo de algum personagem ou o foco da cena?
+     2. **Coerência Narrativa × Visual**: o cenário, os personagens, o figurino e os objetos visíveis correspondem exatamente ao que a narração/texto diz naquela cena?
+     3. **Física, Escala e Objetos**: existe algum objeto flutuando sem apoio, proporção absurda ou sobreposição indesejada entre elementos/atores?
+     4. **Enquadramento e Legendas**: cabeças inteiras aparecem sem corte no topo/bordas e a legenda não encobre rostos ou ações principais?
+     5. **Atuação e Dinamismo**: expressões, olhares, gestos e movimentos de câmera dão vida à cena (sem personagens estáticos)?
+     6. **Áudio e Duração**: `voice.mjs` + `film.mjs` concluíram sem erros e a duração total bate com o objetivo?
+   - **Ciclo Fechado (até 3 rodadas de refinamento)**: se **qualquer** cena receber `REPROVADO`, liste os defeitos encontrados com timestamp, corrija o roteiro com `edit_file`, rode novamente `voice.mjs`/`stills.mjs`/`film.mjs` e **reavalie** o novo vídeo no `view_image` até todas as cenas ficarem `APROVADO`.
