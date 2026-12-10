@@ -1,15 +1,92 @@
 # Catálogo Completo de Assets — `tenet-paper-theatre`
 
-Total: **1266 elementos SVG (`el-*`)** · **78 cenários (`sets`)** · **94 personagens animados (`cast`)**
+Total: **1266 elementos SVG (`el-*`)** · **79 cenários (`sets`)** · **113 personagens animados (`cast`)**
 
 > **Regra de ouro:** Escolha direto os IDs abaixo. Todos os cenários suportam as marcas universais `enterLeft`, `farLeft`, `left`, `center`/`centre`, `right`, `farRight`, `enterRight` (além das marcas extras entre colchetes). **NÃO crie `cast/*.mjs` nem `elements/*.mjs`** e **NÃO leia arquivos internos do motor**.
 
-## Personagens Animados Prontos (`cast` · 94)
-alien, artist, astronaut, bear, beast, beetle, belle, boy-curious, builder, cat, chef, curupira, deer-friend, detective, dino-kid, doctor, dragon, duckling, elephant-kid, elf, emperor, explorer, fairy, farmer, field-mouse, firefighter, flower-prince, fox, frog-prince, gardener, genie, gerda, girl-curious, goblin, grandmother, grandpa, hen, iara, indigenous-hero, kai, king, knight, lion, little-boy, match-girl, mermaid-girl, mermaid-prince, minister, mole, monkey, mother-duck, mouse-hero, musician, ninja, old-queen, owl-wise, panda, paper-dancer, pilot, pirate, prince, princess, queen, rabbit, rat, reindeer, robber-girl, robot, saci, scientist, sea-king, sea-witch, snow-explorer, snow-queen, space-kid, storyteller, superhero, superheroine, swallow, swan, swindler, teacher, teen-boy, teen-girl, thumbelina, tiger, tin-soldier, toad, turtle-wise, unicorn-hero, witch-good, wizard, wolf, yellow-duckling
+## Personagens Animados Prontos (`cast` · 113)
+alien, artist, astronaut, bear, beast, beetle, belle, boy-curious, builder, cat, chef, curupira, deer-friend, detective, dino-kid, doctor, dragon, duckling, elephant-kid, elf, emperor, emperor-g, emperor-undies-g, explorer, fairy, farmer, field-mouse, firefighter, flower-prince, fox, frog-prince, gardener, genie, gerda, gerda-g, girl-curious, goblin, goldfish-girl-g, grandmother, grandmother-g, grandpa, hen, iara, indigenous-hero, kai, kai-g, king, knight, lion, little-boy, little-boy-g, match-girl, match-girl-g, mermaid-g, mermaid-girl, mermaid-prince, minister, mole, monkey, mother-duck, mouse-hero, musician, ninja, old-queen, old-queen-g, owl-wise, panda, paper-dancer, paper-dancer-g, pilot, pirate, prince, prince-g, princess, princess-g, queen, rabbit, rat, red-hood, reindeer, robber-girl, robber-girl-g, robot, saci, scientist, sea-king, sea-witch, snow-explorer, snow-queen, snow-queen-g, space-kid, storyteller, superhero, superheroine, swallow, swan, swindler, swindler-g, teacher, teen-boy, teen-girl, thumbelina, tiger, tin-soldier, tin-soldier-g, toad, turtle-wise, unicorn-hero, whale-girl-g, witch-good, wizard, wolf, yellow-duckling
 
-## Cenários Prontos (`sets` · 78)
-amusement-park, art-studio, autumn-field [marks: stubble/fieldPath/mouseDoor/wheatStack], autumn-woods, bakery-street, bamboo-grove, bonfire-night [marks: fire/backRow/frontRow/sky], campground-night, castle-courtyard, castle-gate-rain [marks: doorstep/gateway/lanternLeft/lanternRight], castle-library, classroom, coral-cave [marks: mouth/crystal/crown/glowTrail/swimHigh], countryside-barn, cozy-kitchen, cozy-living-room, desert-oases, enchanted-forest, farmyard [marks: duckHouse/trough/fence], fireplace [marks: tools/rug/hearthFront/hearth/mantel], fish-belly [marks: soldierLie/buttonSeat/opening], flower-kingdom [marks: petalPath/flowerHeart/flowerArch/princeView], flower-meadow, foggy-sea [marks: surface/whale/below/belowWhale/shipDeck/shipHome/deckHome/sky], grand-ballroom, grandma-kitchen [marks: kitchen/hearth/grandmother/girl/tableSide/dish/window/gooseFloor], gutter-stream [marks: boatStart/boat/boatEnd/drain/ratLedge/street], harbor-lighthouse, ice-palace [marks: throne/lake/kai/gerda], kids-bedroom, library-study, lily-pond [marks: leftLily/rightLily/lotusView/driftaway], magic-tower, mars-colony, modern-city-day, modern-city-night, mole-tunnel [marks: rootDoor/rescue/swallowCorner/nestView], moon-surface, mountain-valley, museum-hall, observatory, old-hut [marks: doorway/window/hearth/basket], palace-terrace-night [marks: princess/queen/prince/guestSeat/guestView/toast/mattress/sky], paper-stage, parade-street [marks: paradeStart/crowdFront/paradeEnd/balcony], park-picnic, party-garden, reed-marsh [marks: reedPass/farBank], robber-camp [marks: ruinDoor/perch/fire/tether], rooftop-roses [marks: windowLeft/stoolLeft/roseBox/stoolRight/windowRight], royal-bedroom [marks: door/bedSide/bedTop/ladderMid/ladderFoot/window], science-lab, sea-surface-night [marks: surface/peek/rock/shipDeck/shipBow/sky], seabed-garden [marks: garden/seat/swimHigh/palaceView], shore-palace [marks: shoreline/rock/stairsFoot/stairsTop/terrace], snowy-harbour [marks: harbourView/steps/water/exchange/pearlRest/matchLight/lamp/ship/sky], snowy-square [marks: stall/kaiSled/sleighStart/sleighEnd], snowy-street [marks: window/corner/visionWall/lamp/sky], space-cosmos, spring-garden [marks: blossom/waterEdge/reflection/farBank], storm-sea [marks: rescue/overboard/wreck/shore/sky], stormy-cliffs, sunny-meadow, sunset-bridge, throne-hall [marks: mirror/dais/throne/racks/trunk], toy-room [marks: soldierBox/castleDoor/snuffBox/table/windowSill], train-station, tropical-beach, village-market, vision-feast [marks: goose/table/tree], vision-stove [marks: stove/fire], volcano-island, walnut-windowsill [marks: cradle/birthFlower/windowView], waterfall-glade, weaving-room [marks: door/loomLeft/loomRight/table], winter-lake [marks: snowBank/iceEdge/iceCentre/farBank], winter-wonderland, witch-cave [marks: doorway/cauldron/shelf/witchSeat]
-
+## Cenários Prontos (`sets` · 79)
+- **amusement-park**: Parque de Diversões (balloon-rainbow, ferris-wheel, carousel-tent, bunting-flags, icecream-berry)
+- **art-studio**: Ateliê de Arte (window-sunny, frame-sunset, easel, paint-palette)
+- **autumn-field** [marks: stubble/fieldPath/mouseDoor/wheatStack]: 秋日麦茬地 (cloud, cloud-wisp, sun-plain, thumb-fallen-leaf, thumb-field-far) [primeiro-plano: thumb-field-near, thumb-wheat-stubble]
+- **autumn-woods**: Bosque de outono ao entardecer com árvores douradas e sol poente.
+- **bakery-street**: Rua da Padaria (cloud, skyline-day, shop-bakery, shop-cafe, park-bench)
+- **bamboo-grove**: Bosque de Bambu (fog-bank, bamboo-clump, pagoda, fern-teal, boulder-moss)
+- **bonfire-night** [marks: fire/backRow/frontRow/sky]: 篝火舞会 (stars-night, moon, twinkle, firework, firework-2)
+- **campground-night**: Acampamento Noturno (moon, stars-night, forest-pine-dark, camp-tent, forest-campfire)
+- **castle-courtyard**: Pátio do Castelo (mountains-snow, castle-tower-gold, stone-archway, rose-bush, royal-carpet)
+- **castle-gate-rain** [marks: doorstep/gateway/lanternLeft/lanternRight]: 雨夜的城堡大门 (cloud-bank, lightning, cloud-rain, tower-far, rain-streaks) [primeiro-plano: bush-night, rain-streaks]
+- **castle-library**: Biblioteca do Castelo (bookcase-tower, stained-glass-blue, desk-wood, open-book-red, grandfather-clock)
+- **classroom**: Sala de Aula (chalkboard, window-sunny, student-desk, globe, book-stack)
+- **coral-cave** [marks: mouth/crystal/crown/glowTrail/swimHigh]: 发光的珊瑚洞 (light-rays, cave-arch, fish-stripe, fish-long, glow-coral) [primeiro-plano: crown, cave-arch, kelp-near]
+- **cottage-bedroom** [marks: door/bedSide/bed/window]: Quarto aconchegante de casinha (cama de vovó à direita, porta à esquerda, janela estrelada, tapete). Sem obstáculos na frente.
+- **countryside-barn**: Fazenda Alegre (sun, hills-spring, barn-red, windmill, wooden-fence)
+- **cozy-kitchen**: Cozinha Aconchegante (window-sunny, kitchen-stove, fridge-cream, dining-table, teapot-gold)
+- **cozy-living-room**: Sala Aconchegante (window-sunny, bookshelf-wood, frame-mountain, sofa-teal, plant-monstera)
+- **desert-oases**: Oásis no Deserto (sun-corona, hills-desert, pyramid, palm-tree, cactus-saguaro)
+- **enchanted-forest**: Floresta encantada ensolarada com árvores, feixe de luz, cogumelos e borboleta.
+- **farmyard** [marks: duckHouse/trough/fence]: 养鸭场 (sun, cloud, farm-hill, farm-fence, farm-ground) [primeiro-plano: farm-foreground, farm-ground]
+- **fireplace** [marks: tools/rug/hearthFront/hearth/mantel]: 火炉 (toyroom-wall-warm, hearth-floor, hearth-surround, hearth-fire, hearth-sparks) [primeiro-plano: hearth-armchair]
+- **fish-belly** [marks: soldierLie/buttonSeat/opening]: 鱼肚子里 (belly-wall, belly-rib-arch-far, belly-floor, belly-rib-arch-mid, fish-stripe) [primeiro-plano: belly-near-rib, bubbles]
+- **flower-kingdom** [marks: petalPath/flowerHeart/flowerArch/princeView]: 南方花之国 (cloud-wisp, cloud, sun-plain, thumb-flower-hills, thumb-butterfly-wings) [primeiro-plano: thumb-flower-near, thumb-butterfly-wings]
+- **flower-meadow**: Campo de Flores (sun, rainbow, hills-spring, daisy-pink, tulip-red)
+- **foggy-sea** [marks: surface/whale/below/belowWhale/shipDeck/shipHome/deckHome/sky]: 起雾的海面 (stars-night, twinkle, moon, island-far, sea-night-far) [primeiro-plano: sea-night-near, moon-path]
+- **grand-ballroom**: Salão de Baile (stained-glass-gold, stained-glass-rose, chandelier-warm, grand-staircase, enchanted-rose)
+- **grandma-kitchen** [marks: kitchen/hearth/grandmother/girl/tableSide/dish/window/gooseFloor]: Cozinha rústica noturna com lareira acesa à esquerda e mesa de ceia com ganso animado à direita. NAO TEM CAMA. Use apenas marks [grandmother/girl/tableSide] — nunca left/right. [primeiro-plano: hearth-fire, vision-fire, vision-goose]
+- **gutter-stream** [marks: boatStart/boat/boatEnd/drain/ratLedge/street]: 雨后的水沟 (gutter-sunbreak, cloud, gutter-far-street, gutter-pavement, gutter-lamppost) [primeiro-plano: gutter-cobble-near, gutter-weed]
+- **harbor-lighthouse**: Porto e Farol (cloud, sea-calm, lighthouse, boat-red, barrel-wood)
+- **ice-palace** [marks: throne/lake/kai/gerda]: 冰宫 (stars, aurora, ice-spires-far, ice-arches, icicles) [primeiro-plano: ice-crystals-near, snowflake-2, snowflake]
+- **kids-bedroom**: Quarto infantil colorido com cama, janela, prateleira e tapete. Sem obstáculos na frente.
+- **library-study**: Biblioteca Moderna (bookshelf-tall, window-sunny, dining-table-white, laptop-slate, plant-snake)
+- **lily-pond** [marks: leftLily/rightLily/lotusView/driftaway]: 巨型睡莲池塘 (cloud, sun-plain, thumb-pond-bank, thumb-pond-reeds, wave-far) [primeiro-plano: thumb-water-ripple, thumb-pond-leaf-near]
+- **magic-tower**: Torre Mágica (stained-glass-rose, magic-mirror-gold, crystal-ball, spellbook-plum, cauldron-iron)
+- **mars-colony**: Colônia em Marte (planet-jupiter, sun-corona, canyon-mesa, mars-ground, mars-rover)
+- **modern-city-day**: Cidade Moderna (Dia) (sun, skyline-day, apt-tall, apt-mint, bus-stop)
+- **modern-city-night**: Cidade Moderna (Noite) (moon-crescent, skyline-night, clock-tower, apt-plum, taxi)
+- **mole-tunnel** [marks: rootDoor/rescue/swallowCorner/nestView]: 鼹鼠的温暖地道 (thumb-tunnel-wall, glow-warm, thumb-hanging-roots, thumb-tunnel-floor, thumb-moss-mat) [primeiro-plano: thumb-roots-near, thumb-earth-near]
+- **moon-surface**: Superfície Lunar (stars-night, planet-earth, asteroid-grey, satellite, moon-ground)
+- **mountain-valley**: Vale das Montanhas (sun-plain, mountains-snow, pine-cluster, camp-tent, forest-campfire)
+- **museum-hall**: Museu de História (museum, park-statue, world-map, knight-armor, treasure-chest)
+- **observatory**: Observatório (stars-night, moon-crescent, constellation, galaxy-spiral, telescope)
+- **old-hut** [marks: doorway/window/hearth/basket]: Interior de cabana antiga com lareira à esquerda, porta e janela. Marks: [doorway/window/hearth/basket]. [primeiro-plano: hut-beam, hut-interior-floor]
+- **palace-terrace-night** [marks: princess/queen/prince/guestSeat/guestView/toast/mattress/sky]: 王宫露台的夜晚 (stars-night, moon, sea-night-far, moon-path, seaside-palace) [primeiro-plano: bush-night]
+- **paper-stage**: 纸舞台 (cenário limpo)
+- **parade-street** [marks: paradeStart/crowdFront/paradeEnd/balcony]: 游行的大街 (sun, cloud, cloud-wisp, parade-skyline, parade-row-far) [primeiro-plano: parade-bunting, parade-bunting-2, parade-confetti]
+- **park-picnic**: Piquenique no Parque (sun, hills-spring, oak-tree, city-fountain, picnic-basket)
+- **party-garden**: Festa no Jardim (sun, bunting-flags, gazebo, hedge-green, cake-strawberry)
+- **reed-marsh** [marks: reedPass/farBank]: 芦苇沼泽 (cloud, ridge-far, marsh-ground, marsh-reeds-far, marsh-water) [primeiro-plano: marsh-reeds]
+- **robber-camp** [marks: ruinDoor/perch/fire/tether]: 强盗的营地 (moon, stars, twinkle, pines-far, pine-dark-2) [primeiro-plano: bush-night]
+- **rooftop-roses** [marks: windowLeft/stoolLeft/roseBox/stoolRight/windowRight]: 屋顶上的玫瑰花箱 (sun, cloud, cloud-wisp, town-roofs-far, swallows) [primeiro-plano: geranium-pot, butterfly]
+- **royal-bedroom** [marks: door/bedSide/bedTop/ladderMid/ladderFoot/window]: Quarto de palácio com cama de torre de 20 colchões e escada (Princesa e a Ervilha). Marks: [door/bedSide/bedTop/ladderMid/ladderFoot/window]. [primeiro-plano: drape-near-rose]
+- **science-lab**: Laboratório de Ciências (whiteboard, atom-teal, dna-helix, desk-teal, microscope)
+- **sea-surface-night** [marks: surface/peek/rock/shipDeck/shipBow/sky]: 夜晚的海面 (stars-night, twinkle, cloud-wisp, moon, island-far) [primeiro-plano: sea-night-near, moon-path]
+- **seabed-garden** [marks: garden/seat/swimHigh/palaceView]: 海底花园 (light-rays, ridge-far, palace, fish-school, rock-cluster) [primeiro-plano: weed-near, bubbles]
+- **shore-palace** [marks: shoreline/rock/stairsFoot/stairsTop/terrace]: 沙滩和王宫台阶 (sun-set, cloud, cloud-wisp, sea-calm, cypress) [primeiro-plano: dune-grass]
+- **snowy-harbour** [marks: harbourView/steps/water/exchange/pearlRest/matchLight/lamp/ship/sky]: 雪夜的港口 (moon, stars-night, twinkle, snowy-skyline, island-far) [primeiro-plano: vision-fire-small, sea-night-near, moon-path]
+- **snowy-square** [marks: stall/kaiSled/sleighStart/sleighEnd]: 下雪的广场 (cloud-wisp, snow-town-far, snowy-curtain, square-houses, snowy-drift-long) [primeiro-plano: bare-tree-snow, snowy-drift, snowy-curtain-big]
+- **snowy-street** [marks: window/corner/visionWall/lamp/sky]: 雪夜的街角 (moon-crescent, stars, twinkle, snowy-skyline, snowy-row) [primeiro-plano: snowy-fence, snowy-drift, snowy-curtain-big]
+- **space-cosmos**: Espaço Sideral (stars-night, nebula-plum, nebula-gold, planet-saturn, planet-earth)
+- **spring-garden** [marks: blossom/waterEdge/reflection/farBank]: 春天的花园池塘 (sun, cloud, farm-hill, garden-blossom, garden-bank) [primeiro-plano: garden-blossom]
+- **storm-sea** [marks: rescue/overboard/wreck/shore/sky]: 暴风雨的海 (lightning, cloud-bank, cloud-storm, cloud-rain, island-far) [primeiro-plano: sea-storm-near, rain-streaks]
+- **stormy-cliffs**: Penhasco na Tempestade (cloud-storm, lightning, mountains-sunset, dead-tree, boulder-grey)
+- **sunny-meadow**: Prado Ensolarado (sun, cloud, rainbow, hills-spring, meadow-ground)
+- **sunset-bridge**: Ponte ao Pôr do Sol (sun-set, stone-bridge, lantern-magic)
+- **throne-hall** [marks: mirror/dais/throne/racks/trunk]: 皇宫大殿 (hall-wall, window-day, cloth-of-state, pillar, banner-red) [primeiro-plano: drape-near-plum]
+- **toy-room** [marks: soldierBox/castleDoor/snuffBox/table/windowSill]: 夜里的玩具房 (toyroom-wall, toyroom-window, twinkle, giant-books, toyroom-curtain) [primeiro-plano: giant-pencil, toyroom-curtain]
+- **train-station**: Estação de Trem (hills-spring, clock-tower, bus-stop, train-engine, train-car-blue)
+- **tropical-beach**: Praia Tropical (sun, cloud, sea-calm, sailboat-city, palm-tree)
+- **village-market**: Feira de vila ao ar livre com barracas de mercado, casinhas e carroça. Personagens aparecem na frente das barracas.
+- **vision-feast** [marks: goose/table/tree]: 幻象：烤鹅和圣诞树 (vision-glow, vision-tree, vision-candle, vision-presents, vision-table)
+- **vision-stove** [marks: stove/fire]: 幻象：大火炉 (vision-glow, vision-rug, vision-logs, vision-stove, vision-fire)
+- **volcano-island**: Ilha do Vulcão (cloud-storm, volcano-erupting, palm-left, boulder-warm)
+- **walnut-windowsill** [marks: cradle/birthFlower/windowView]: 胡桃壳窗台 (thumb-window-day, cloud, thumb-curtain, thumb-potted-sprout, thumb-sill) [primeiro-plano: thumb-curtain]
+- **waterfall-glade**: Clareira da Cachoeira (mountains-green, waterfall, pine-tree, boulder-moss, pond-lily)
+- **weaving-room** [marks: door/loomLeft/loomRight/table]: 织布房 (workshop-wall, door-plank, window-workshop, banner-plum, spool-shelf) [primeiro-plano: beam-near]
+- **winter-lake** [marks: snowBank/iceEdge/iceCentre/farBank]: 结冰的湖 (cloud, ridge-far, snowfall, winter-ice, winter-bank) [primeiro-plano: winter-snow-drift]
+- **winter-wonderland**: Vale Nevado (aurora-curtain, mountains-snow, pine-snow, igloo, winter-snowman)
+- **witch-cave** [marks: doorway/cauldron/shelf/witchSeat]: 海巫的洞穴 (cave-wall, cave-mouth, twist-weed, polyp-peek, jar-ledge) [primeiro-plano: cave-stalactites-dark, cave-pillar, cave-near-rocks]
 ## Elementos SVG Reutilizáveis (`el-*`)
 
 ### backdrops (67)

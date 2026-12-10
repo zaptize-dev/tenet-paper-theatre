@@ -141,6 +141,13 @@ function headgearPiece(hat, pal) {
       piece(ellipsePath(372, 152, 92, 16), pal.outfitDeep, { f: 's2' }),
     ].join('');
   }
+  if (hat === 'red-hood') {
+    const hoodCol = pal.accent || C.red;
+    return [
+      piece(blob([[112, 340], [116, 178], [186, 86], [300, 66], [414, 86], [484, 178], [488, 340], [452, 238], [392, 168], [300, 148], [208, 168], [148, 238]], 0.5), hoodCol, { f: 's2' }),
+      piece(blob([[220, 444], [380, 444], [300, 488]], 0.3), hoodCol, { f: 's1' }),
+    ].join('');
+  }
   return '';
 }
 

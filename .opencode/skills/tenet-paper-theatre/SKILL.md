@@ -157,15 +157,17 @@ export const set = {
 
 ## 3 · Pipeline Direto em 4 Passos (Sem Explorar o Motor)
 
-1. **Ler Catálogo (`1` chamada)**: use `read_file` em `<SKILL_REPO_DIR>/CATALOG.md` para conferir os IDs exatos de `cast`, `sets` e `el-*`.
+1. **Ler Catálogo (`1` chamada)**: use `read_file` em `<SKILL_REPO_DIR>/CATALOG.md` para conferir os IDs exatos de `cast` (**113 personagens**, incluindo `red-hood`), `sets` (**79 cenários** com descrição visual, *marks* livres e avisos de primeiro plano, incluindo `cottage-bedroom`) e `el-*`. **Regra de coerência:** se a fala menciona um objeto-chave (cama, barco, castelo, lareira), escolha um cenário que realmente tenha esse objeto (ex.: `cottage-bedroom` tem cama e sem obstáculos; `grandma-kitchen` é cozinha com ganso na mesa e **não tem cama**).
 2. **Escrever Roteiro**: crie `<ACTIVE_PROJECT_DIR>/<id>.mjs` (e `sets/*.mjs` só se necessário) com `write_file`.
-3. **Gerar Vozes + Sincronia (`voice.mjs`) e Auditar Stills (`stills.mjs` + `view_image`)**:
+3. **Gerar Vozes + Sincronia (`voice.mjs`) e Auditar 1 Still POR CENA (`stills.mjs` + `view_image`)**:
    ```bash
    cd "<SKILL_REPO_DIR>" && node tools/voice.mjs <id> --project "<ACTIVE_PROJECT_DIR>"
-   # Gere stills (16:9 sem --ratio; 9:16 com --ratio 9:16):
-   cd "<SKILL_REPO_DIR>" && node tools/stills.mjs story:<id> paper <id> 2 8 18 30 --project "<ACTIVE_PROJECT_DIR>"
+   # Gere pelo menos 1 still para CADA cena do filme (use os tempos de início+2s de cada cena):
+   cd "<SKILL_REPO_DIR>" && node tools/stills.mjs story:<id> paper <id> 2 18 35 55 --project "<ACTIVE_PROJECT_DIR>"
    ```
-   O `stills.mjs` imprime no stdout os caminhos exatos gerados em `<ACTIVE_PROJECT_DIR>/shots/` (ex.: `shots/<id>-0002.jpg`, `shots/<id>-0008.jpg`). Inspecione-os com `view_image` e corrija qualquer corte, sobreposição ou cenário incoerente com `edit_file`.
+   O `stills.mjs` valida automaticamente obstruções no console e imprime os caminhos gerados em `<ACTIVE_PROJECT_DIR>/shots/`. Inspecione **todas as cenas** com `view_image` antes do `film.mjs`:
+   - **Gate 1 (Sem obstrução)**: algum móvel, árvore, fogo, comida ou objeto está cobrindo o rosto/corpo de algum personagem? Se sim, corrija o `at`/`go.to` ou troque de cenário com `edit_file`.
+   - **Gate 2 (Coerência fala × imagem)**: os personagens e o cenário mostrados correspondem à frase narrada? Se sim, avance para o `film.mjs`.
 4. **Renderizar MP4 Final (`film.mjs`)**:
    ```bash
    # Horizontal 16:9:

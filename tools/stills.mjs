@@ -2,6 +2,7 @@
 //   node tools/stills.mjs <film id> <style> <name> t1 t2 ... [--ratio 9:16] [--project <dir>]
 import { launchBrowser } from './browser.mjs';
 import { ensureFilmServer } from './_ensure_server.mjs';
+import { validateFilmScript } from './_check_film.mjs';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 
@@ -21,6 +22,7 @@ const projParam = projectDir ? `&project=${encodeURIComponent(projectDir)}` : ''
 const w = tall ? 720 : 1280;
 const h = tall ? 1280 : 720;
 
+await validateFilmScript(scene, projectDir);
 await ensureFilmServer();
 const browser = await launchBrowser();
 try {
