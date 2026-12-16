@@ -7,6 +7,7 @@ Skill nativa de animação 2D em recorte de papel (Paper Theatre) para o **TeneT
 - **Narração nativa com `gen-tts`** (`tools/voice.mjs`): substitui o `say`/`afinfo` do macOS por `~/.local/bin/gen-tts --batch -` (Gradium Phonon 40M PT em CPU, 12 vozes brasileiras) + `ffprobe`/`ffmpeg`.
 - **Chromium/Playwright Linux nativo** (`tools/browser.mjs`): auto-detecta o Chromium do Playwright (`~/.cache/ms-playwright`) ou do sistema em todos os 11 scripts de renderização (`tools/*.mjs`).
 - **414 SVGs prontos** em `public/catalog/` + 14 histórias base + suporte a novos personagens/cenários via código ou `gen-image`.
+- **Pack de 320 efeitos sonoros CC0 (`wyzowl/sfx-kit`)** em `sfx-kit/` (WAV 48 kHz / 24-bit em 28 categorias) com alinhamento automático pelo `sync.at` e ducking automático sob falas em `tools/sfx.mjs` e `tools/voice.mjs`.
 
 ## Instalação no TeneT Studio
 No painel **Skills** da barra lateral do TeneT Studio, clique em **`+`** e cole:

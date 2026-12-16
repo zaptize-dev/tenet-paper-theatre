@@ -8,22 +8,19 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { generateSoundtrackWav } from './music.mjs';
+import { collectFilmSfx, renderSfxTrackWav } from './sfx.mjs';
 
 const argv = process.argv.slice(2);
 const projIdx = argv.indexOf('--project');
 const projectDir = projIdx !== -1 ? path.resolve(argv[projIdx + 1]) : (process.env.PAPER_PROJECT_DIR ? path.resolve(process.env.PAPER_PROJECT_DIR) : null);
-const pos = argv.filter((a, i) => a !== '--no-music' && (projIdx === -1 || (i !== projIdx && i !== projIdx + 1)));
+const pos = argv.filter((a, i) => a !== '--no-music' && a !== '--no-sfx' && (projIdx === -1 || (i !== projIdx && i !== projIdx + 1)));
 const id = pos[0];
 if (!id) {
-  console.error('usage: node tools/voice.mjs <film id> [--project <dir>]');
+  console.error('usage: node tools/voice.mjs <film id> [--project <dir>] [--no-music] [--no-sfx]');
   process.exit(1);
 }
 
 const GEN_TTS = process.env.TENET_TTS_BIN || path.join(os.homedir(), '.local', 'bin', 'gen-tts');
-if (!existsSync(GEN_TTS)) {
-  console.error(`gen-tts not found at ${GEN_TTS}. Run scripts/install-tts.sh in TeneT first.`);
-  process.exit(1);
-}
 
 const filmFile = projectDir
   ? (existsSync(path.join(projectDir, `${id}.mjs`)) ? path.join(projectDir, `${id}.mjs`) : path.join(projectDir, 'films', `${id}.mjs`))
@@ -108,55 +105,68 @@ film.scenes.forEach((scene, si) => {
   });
 });
 
-if (!lines.length) {
-  console.log(`No spoken lines in ${id}; skipping voice track.`);
+const sfxEnabled = !argv.includes('--no-sfx') && film.sfx !== false;
+const hasSfx = sfxEnabled && (film.scenes ?? []).some((sc) => (sc.beats ?? []).some((b) => b?.do === 'sfx'));
+
+if (!lines.length && !hasSfx) {
+  console.log(`No spoken lines or SFX in ${id}; skipping audio track.`);
   rmSync(tmp, { recursive: true, force: true });
   process.exit(0);
 }
 
-lines.sort((a, b) => (a.scene - b.scene) || (a.origT - b.origT) || (a.beatIdx - b.beatIdx));
+if (lines.length) {
+  if (!existsSync(GEN_TTS)) {
+    console.error(`gen-tts not found at ${GEN_TTS}. Run scripts/install-tts.sh in TeneT first.`);
+    rmSync(tmp, { recursive: true, force: true });
+    process.exit(1);
+  }
 
-// 1. Synthesize all lines in a single gen-tts --batch call (loads Phonon model once)
-const batchInput = lines
-  .map((l, i) => {
-    const rawWav = path.resolve(tmp, `${i}_raw.wav`);
-    l.rawFile = rawWav;
-    const item = { text: l.text, out: rawWav, voice: l.voice };
-    if (l.temperature != null) item.temperature = l.temperature;
-    if (l.seed != null) item.seed = l.seed;
-    return JSON.stringify(item);
-  })
-  .join('\n') + '\n';
+  lines.sort((a, b) => (a.scene - b.scene) || (a.origT - b.origT) || (a.beatIdx - b.beatIdx));
 
-execFileSync(GEN_TTS, ['--lang', LANG, '--batch', '-'], {
-  input: batchInput,
-  stdio: ['pipe', 'inherit', 'inherit'],
-});
+  // 1. Synthesize all lines in a single gen-tts --batch call (loads Phonon model once)
+  const batchInput = lines
+    .map((l, i) => {
+      const rawWav = path.resolve(tmp, `${i}_raw.wav`);
+      l.rawFile = rawWav;
+      const item = { text: l.text, out: rawWav, voice: l.voice };
+      if (l.temperature != null) item.temperature = l.temperature;
+      if (l.seed != null) item.seed = l.seed;
+      return JSON.stringify(item);
+    })
+    .join('\n') + '\n';
 
-// 2. Resample to 48kHz stereo and measure exact duration via ffprobe
-lines.forEach((l, i) => {
-  const wav = `${tmp}/${i}.wav`;
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', l.rawFile, '-ar', '48000', '-ac', '2', wav]);
-  const durStr = execFileSync('ffprobe', [
-    '-v', 'error',
-    '-show_entries', 'format=duration',
-    '-of', 'default=noprint_wrappers=1:nokey=1',
-    wav,
-  ]).toString().trim();
-  l.dur = Number(durStr) || 1.0;
-  l.file = wav;
-});
+  execFileSync(GEN_TTS, ['--lang', LANG, '--batch', '-'], {
+    input: batchInput,
+    stdio: ['pipe', 'inherit', 'inherit'],
+  });
+
+  // 2. Resample to 48kHz stereo and measure exact duration via ffprobe
+  lines.forEach((l, i) => {
+    const wav = `${tmp}/${i}.wav`;
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', l.rawFile, '-ar', '48000', '-ac', '2', wav]);
+    const durStr = execFileSync('ffprobe', [
+      '-v', 'error',
+      '-show_entries', 'format=duration',
+      '-of', 'default=noprint_wrappers=1:nokey=1',
+      wav,
+    ]).toString().trim();
+    l.dur = Number(durStr) || 1.0;
+    l.file = wav;
+  });
+}
 
 // 3. Re-time scene by scene so subtitles AND audio share the exact same clock (zero drift, zero overlap)
 const GAP_BETWEEN_LINES = 0.3;
 const TAIL_PAD = 0.55;
 const LEAD_IN = 0.08;
 const sceneDurations = film.scenes.map((s) => Number(s.duration) || 10);
+const sceneStarts = [];
 let shiftedCount = 0;
 let extendedScenes = 0;
 
 let sceneStart = 0;
 for (let si = 0; si < film.scenes.length; si++) {
+  sceneStarts.push(sceneStart);
   const sceneLines = lines.filter((l) => l.scene === si);
   let cursor = 0;
   for (const l of sceneLines) {
@@ -182,37 +192,53 @@ if (shiftedCount > 0 || extendedScenes > 0) {
   console.log(`synced timeline: shifted ${shiftedCount} beat(s), extended ${extendedScenes} scene(s) -> total ${totalDur}s`);
 }
 
-// 4. Mix all lines at their exact synced global timestamps + optional ducked background soundtrack
-const args = ['-v', 'error', '-y'];
-lines.forEach((l) => args.push('-i', l.file));
-const voiceFilter =
-  lines.map((l, i) => `[${i}]adelay=${Math.round(l.at * 1000)}:all=1[a${i}]`).join(';') +
-  ';' +
-  lines.map((_, i) => `[a${i}]`).join('') +
-  `amix=inputs=${lines.length}:normalize=0,apad=whole_dur=${totalDur}[voice]`;
-
+// 4. Render individual stems (voice, background music, SFX) and mix to 48kHz stereo WAV
 const outWav = projectDir ? path.join(projectDir, `${id}-voice.wav`) : path.resolve(`out/${id}-voice.wav`);
 const outVoiceJson = projectDir ? path.join(projectDir, `${id}.voice.json`) : path.resolve(`universe/films/${id}.voice.json`);
 mkdirSync(path.dirname(outWav), { recursive: true });
 mkdirSync(path.dirname(outVoiceJson), { recursive: true });
 
+const speechSpans = lines.map((l) => [Math.max(0, l.at - 0.25), l.at + l.dur + 0.35]);
+const sfxCues = sfxEnabled ? collectFilmSfx(film, sceneStarts, speechSpans, projectDir) : [];
+
+let voiceOnlyWav = null;
+if (lines.length) {
+  voiceOnlyWav = path.join(tmp, 'voice_only.wav');
+  const args = ['-v', 'error', '-y'];
+  lines.forEach((l) => args.push('-i', l.file));
+  const voiceFilter =
+    lines.map((l, i) => `[${i}]adelay=${Math.round(l.at * 1000)}:all=1[a${i}]`).join(';') +
+    ';' +
+    lines.map((_, i) => `[a${i}]`).join('') +
+    `amix=inputs=${lines.length}:normalize=0,apad=whole_dur=${totalDur}[voice]`;
+  execFileSync('ffmpeg', [...args, '-filter_complex', voiceFilter, '-map', '[voice]', '-ar', '48000', '-ac', '2', '-t', String(totalDur), voiceOnlyWav]);
+}
+
+let bgmWav = null;
 const musicSpec = argv.includes('--no-music') ? 'none' : (film.music ?? 'fairy');
 if (musicSpec && musicSpec !== 'none') {
-  const voiceOnlyWav = path.join(tmp, 'voice_only.wav');
-  execFileSync('ffmpeg', [...args, '-filter_complex', voiceFilter, '-map', '[voice]', '-ar', '48000', '-ac', '2', '-t', String(totalDur), voiceOnlyWav]);
-
-  const bgmWav = path.join(tmp, 'bgm.wav');
-  const speechSpans = lines.map((l) => [Math.max(0, l.at - 0.25), l.at + l.dur + 0.35]);
+  bgmWav = path.join(tmp, 'bgm.wav');
   if (typeof musicSpec === 'string' && existsSync(musicSpec)) {
-    // Custom music file: loop, resample to 48kHz stereo, and sidechain-duck under voice
-    execFileSync('ffmpeg', [
-      '-v', 'error', '-y',
-      '-i', voiceOnlyWav,
-      '-stream_loop', '-1', '-i', musicSpec,
-      '-filter_complex',
-      `[1:a]aresample=48000,volume=0.35,afade=t=in:st=0:d=1.2,afade=t=out:st=${Math.max(0, totalDur - 2.2).toFixed(2)}:d=2.2[bg];[bg][0:a]sidechaincompress=threshold=0.03:ratio=5:attack=40:release=350[duck];[0:a][duck]amix=inputs=2:normalize=0[out]`,
-      '-map', '[out]', '-ar', '48000', '-ac', '2', '-t', String(totalDur), outWav,
-    ]);
+    // Custom music file: loop, resample to 48kHz stereo, and sidechain-duck under voice if present
+    const fadeOutSt = Math.max(0, totalDur - 2.2).toFixed(2);
+    if (voiceOnlyWav) {
+      execFileSync('ffmpeg', [
+        '-v', 'error', '-y',
+        '-i', voiceOnlyWav,
+        '-stream_loop', '-1', '-i', musicSpec,
+        '-filter_complex',
+        `[1:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.35,afade=t=in:st=0:d=1.2,afade=t=out:st=${fadeOutSt}:d=2.2[bg];[bg][0:a]sidechaincompress=threshold=0.03:ratio=5:attack=40:release=350[duck]`,
+        '-map', '[duck]', '-ar', '48000', '-ac', '2', '-t', String(totalDur), bgmWav,
+      ]);
+    } else {
+      execFileSync('ffmpeg', [
+        '-v', 'error', '-y',
+        '-stream_loop', '-1', '-i', musicSpec,
+        '-filter_complex',
+        `[0:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.35,afade=t=in:st=0:d=1.2,afade=t=out:st=${fadeOutSt}:d=2.2[bg]`,
+        '-map', '[bg]', '-ar', '48000', '-ac', '2', '-t', String(totalDur), bgmWav,
+      ]);
+    }
   } else {
     let segStart = 0;
     const sceneSegments = film.scenes.map((sc, si) => {
@@ -221,16 +247,28 @@ if (musicSpec && musicSpec !== 'none') {
       return seg;
     });
     generateSoundtrackWav(bgmWav, totalDur, speechSpans, String(musicSpec), sceneSegments);
-    execFileSync('ffmpeg', [
-      '-v', 'error', '-y',
-      '-i', voiceOnlyWav,
-      '-i', bgmWav,
-      '-filter_complex', '[0:a][1:a]amix=inputs=2:normalize=0[out]',
-      '-map', '[out]', '-ar', '48000', '-ac', '2', '-t', String(totalDur), outWav,
-    ]);
   }
+}
+
+let sfxWav = null;
+if (sfxCues.length) {
+  sfxWav = path.join(tmp, 'sfx.wav');
+  renderSfxTrackWav(sfxCues, totalDur, sfxWav);
+}
+
+const stems = [voiceOnlyWav, bgmWav, sfxWav].filter(Boolean);
+if (!stems.length) {
+  console.log(`No playable audio stems in ${id}; skipping audio track.`);
+  rmSync(tmp, { recursive: true, force: true });
+  process.exit(0);
+}
+
+if (stems.length === 1) {
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', stems[0], '-ar', '48000', '-ac', '2', '-t', String(totalDur), outWav]);
 } else {
-  execFileSync('ffmpeg', [...args, '-filter_complex', voiceFilter, '-map', '[voice]', '-ar', '48000', '-ac', '2', '-t', String(totalDur), outWav]);
+  const mixArgs = ['-v', 'error', '-y', ...stems.flatMap((f) => ['-i', f])];
+  const mixFilter = `${stems.map((_, i) => `[${i}:a]`).join('')}amix=inputs=${stems.length}:normalize=0,alimiter=limit=0.95[out]`;
+  execFileSync('ffmpeg', [...mixArgs, '-filter_complex', mixFilter, '-map', '[out]', '-ar', '48000', '-ac', '2', '-t', String(totalDur), outWav]);
 }
 
 const voiceMeta = {
@@ -243,8 +281,19 @@ const voiceMeta = {
     dur: Math.round(dur * 100) / 100,
     text: rawText,
   })),
+  ...(sfxCues.length ? {
+    sfx: sfxCues.map(({ scene, beatIdx, id: sfxId, targetT, startSec, gainDb, ducked }) => ({
+      scene,
+      beatIdx,
+      id: sfxId,
+      t: targetT,
+      start: startSec,
+      gainDb: Math.round(gainDb * 10) / 10,
+      ducked,
+    })),
+  } : {}),
 };
 writeFileSync(outVoiceJson, JSON.stringify(voiceMeta, null, 1));
 rmSync(tmp, { recursive: true, force: true });
-const voiceSummary = Array.from(usedVoices.entries()).map(([k, v]) => `${k}=${v}`).join(', ');
-console.log(`${lines.length} lines (${LANG}, music=${musicSpec}, voices: ${voiceSummary}), ${totalDur} s -> ${outWav}`);
+const voiceSummary = usedVoices.size ? Array.from(usedVoices.entries()).map(([k, v]) => `${k}=${v}`).join(', ') : 'none';
+console.log(`${lines.length} lines (${LANG}, music=${musicSpec}, sfx=${sfxCues.length}, voices: ${voiceSummary}), ${totalDur} s -> ${outWav}`);

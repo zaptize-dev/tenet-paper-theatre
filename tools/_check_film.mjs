@@ -3,6 +3,7 @@
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { resolveSfx } from './sfx.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -52,6 +53,13 @@ export async function validateFilmScript(filmId, projectDir = null) {
         .filter(([k]) => !['enterLeft', 'enterRight'].includes(k))
         .filter(([, pt]) => !fgItems.some((it) => Math.abs(pt[0] - it.x) < Math.max(180, it.w * 0.45)))
         .map(([k]) => k);
+
+      for (const b of sc.beats || []) {
+        if (b?.do === 'sfx' && !resolveSfx(b, projectDir)) {
+          const sfxName = b.sound ?? b.id ?? b.sfx ?? b.file ?? '(vazio)';
+          warnings.push(`[AVISO SFX cena ${si + 1} (${sc.place})] Som '${sfxName}' não encontrado em sfx-kit/sounds.json.`);
+        }
+      }
 
       for (const [key, castCfg] of Object.entries(sc.cast || {})) {
         const positions = [{ label: 'at', val: castCfg.at }];

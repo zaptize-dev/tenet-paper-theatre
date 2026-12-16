@@ -1,6 +1,6 @@
 ---
 name: tenet-paper-theatre
-description: Teatro de Papel TeneT (Paper Theatre PT-BR): motor 2D de animação em recorte de papel com catálogo vetorial reutilizável, suporte a cenários compostos no projeto, direção cinematográfica separada para 9:16 e 16:9, narração nativa em PT-BR via gen-tts (Gradium Phonon) com trilha dinâmica por cena e renderização frame-a-frame em MP4. Use para histórias originais, contos, fábulas ou vídeos educativos infantis em qualidade premium.
+description: Teatro de Papel TeneT (Paper Theatre PT-BR): motor 2D de animação em recorte de papel com catálogo vetorial reutilizável, 320 efeitos sonoros CC0 (sfx-kit/), suporte a cenários compostos no projeto, direção cinematográfica separada para 9:16 e 16:9, narração nativa em PT-BR via gen-tts (Gradium Phonon) com trilha dinâmica por cena e renderização frame-a-frame em MP4. Use para histórias originais, contos, fábulas ou vídeos educativos infantis em qualidade premium.
 blocked_writes: cast/*.mjs, elements/*.mjs
 blocked_raw_svg_in: sets/*.mjs
 blocked_internal_reads: tools/paper/, src/
@@ -16,7 +16,7 @@ Você é um **Diretor de Animação 2D e Diretor de Arte Sênior**. Seu padrão 
 
 1. **100% na pasta do projeto ativo (`<ACTIVE_PROJECT_DIR>`) e ZERO criação de assets SVG**:
    - **NUNCA** escreva arquivos dentro da pasta da skill (`<SKILL_REPO_DIR>`) e **NUNCA** crie `cast/*.mjs` ou `elements/*.mjs` (bloqueado).
-   - Leia `<SKILL_REPO_DIR>/CATALOG.md` **uma única vez com `read_file`** para escolher entre os **94 personagens animados (`cast`), 78 cenários (`sets`) e 1.266 elementos (`el-*`)** prontos.
+   - Leia `<SKILL_REPO_DIR>/CATALOG.md` **uma única vez com `read_file`** para escolher entre os **94 personagens animados (`cast`), 78 cenários (`sets`) e 1.266 elementos (`el-*`)** prontos, e consulte `<SKILL_REPO_DIR>/sfx-kit/catalogue.md` (ou `<SKILL_REPO_DIR>/sfx-kit/GUIDE.md`) para selecionar efeitos sonoros (`sfx-kit/`).
    - Salve apenas o roteiro `<ACTIVE_PROJECT_DIR>/<id>.mjs` (e opcionalmente composições `<ACTIVE_PROJECT_DIR>/sets/<cenario>.mjs` posicionando `el-*` do catálogo), passando `--project "<ACTIVE_PROJECT_DIR>"` para `voice.mjs`, `stills.mjs` e `film.mjs`.
 2. **Servidor de filmagem (`5184`) é automático**: `stills.mjs` e `film.mjs` já iniciam e verificam a porta `5184` automaticamente — não é necessário subir o Vite manualmente.
 3. **Narração obrigatória via `gen-tts` (CPU)**: sempre execute `voice.mjs` **antes** de `stills.mjs` e `film.mjs` (calcula durações reais de cada fala e estende `scene.duration` automaticamente para nenhuma frase ser cortada).
@@ -108,6 +108,8 @@ export const film = {
         // Aparição / desaparição suave e efeitos visuais:
         { t: 7.2, who: 'fera', do: 'appear', dur: 1.0 },
         { t: 7.4, do: 'sparkle', at: 'fera', for: 2.2, color: '#ffd54f', size: 1.5, steady: true, halo: 120 },
+        // Efeito sonoro sincronizado automaticamente pelo sync.at (sfx-kit/):
+        { t: 7.4, do: 'sfx', sound: 'shimmer-medium-sparkle' },
       ],
     },
   ],
@@ -124,6 +126,12 @@ export const film = {
   - `{ t, do: 'bubbles', at: 'nomeCast' | [x, y], for: 2.5, color: '#80deea' }`
   - `{ t, do: 'flash', for: 0.35 }`
   - `{ t, do: 'shake', for: 0.6, amp: 14 }`
+
+#### Efeitos Sonoros (`do: 'sfx'` · `sfx-kit/` CC0)
+- **Sintaxe**: `{ t, do: 'sfx', sound: '<id-do-catalogo>', db: 0, sync: true, duck: true }` (onde `db`, `sync` e `duck` são opcionais; também aceita `volume: 0.5` ou caminho de arquivo de áudio customizado).
+- **Alinhamento automático (`sync.at`)**: o motor subtrai `sync.at` de `sfx-kit/sounds.json` para que o pico/transiente do som caia exatamente no timestamp `t` da cena (use `sync: false` para iniciar exatamente em `t`).
+- **Ducking automático sob falas**: quando o efeito sonoro sobrepõe uma fala/narração, o volume é atenuado automaticamente pelo `under_voiceover_db` do som (use `duck: false` apenas se quiser manter o nível integral).
+- **Ritmo sonoro elegante**: use **1 a 3 efeitos sonoros por cena** pontuando entradas, aparições, impactos, brilhos e transições — sem poluir a narração. Para buscar IDs rapidamente: `node tools/sfx.mjs search <termo>` ou leia `<SKILL_REPO_DIR>/sfx-kit/catalogue.md`.
 
 ### 2.3 · Vozes PT-BR Disponíveis (`film.voices`)
 - **Femininas jovens**: `'Manuela-Lu'` (doce/jovem), `'Rafaela'` (animada), `'Isadora'` (leve)
@@ -157,7 +165,7 @@ export const set = {
 
 ## 3 · Pipeline Direto em 4 Passos (Sem Explorar o Motor)
 
-1. **Ler Catálogo (`1` chamada)**: use `read_file` em `<SKILL_REPO_DIR>/CATALOG.md` para conferir os IDs exatos de `cast` (**113 personagens**, incluindo `red-hood`), `sets` (**79 cenários** com descrição visual, *marks* livres e avisos de primeiro plano, incluindo `cottage-bedroom`) e `el-*`. **Regra de coerência:** se a fala menciona um objeto-chave (cama, barco, castelo, lareira), escolha um cenário que realmente tenha esse objeto (ex.: `cottage-bedroom` tem cama e sem obstáculos; `grandma-kitchen` é cozinha com ganso na mesa e **não tem cama**).
+1. **Ler Catálogo (`1` chamada)**: use `read_file` em `<SKILL_REPO_DIR>/CATALOG.md` para conferir os IDs exatos de `cast` (**113 personagens**, incluindo `red-hood`), `sets` (**79 cenários** com descrição visual, *marks* livres e avisos de primeiro plano, incluindo `cottage-bedroom`) e `el-*`. Para efeitos sonoros (`do: 'sfx'`), consulte `<SKILL_REPO_DIR>/sfx-kit/catalogue.md` e `<SKILL_REPO_DIR>/sfx-kit/GUIDE.md`. **Regra de coerência:** se a fala menciona um objeto-chave (cama, barco, castelo, lareira), escolha um cenário que realmente tenha esse objeto (ex.: `cottage-bedroom` tem cama e sem obstáculos; `grandma-kitchen` é cozinha com ganso na mesa e **não tem cama**).
 2. **Escrever Roteiro**: crie `<ACTIVE_PROJECT_DIR>/<id>.mjs` (e `sets/*.mjs` só se necessário) com `write_file`.
 3. **Gerar Vozes + Sincronia (`voice.mjs`) e Auditoria Visual Pré-Render (`stills.mjs` + `view_image`)**:
    ```bash

@@ -1,6 +1,8 @@
 # Catálogo Completo de Assets — `tenet-paper-theatre`
 
-Total: **1266 elementos SVG (`el-*`)** · **79 cenários (`sets`)** · **113 personagens animados (`cast`)**
+Total: **1266 elementos SVG (`el-*`)** · **79 cenários (`sets`)** · **113 personagens animados (`cast`)** · **320 efeitos sonoros CC0 (`sfx-kit/catalogue.md` · 28 categorias)**
+
+> **Efeitos Sonoros (`do: 'sfx'`):** Consulte [`sfx-kit/catalogue.md`](sfx-kit/catalogue.md) e [`sfx-kit/GUIDE.md`](sfx-kit/GUIDE.md) para escolher os IDs dos 320 efeitos sonoros WAV (48 kHz) incluídos no projeto.
 
 > **Regra de ouro:** Escolha direto os IDs abaixo. Todos os cenários suportam as marcas universais `enterLeft`, `farLeft`, `left`, `center`/`centre`, `right`, `farRight`, `enterRight` (além das marcas extras entre colchetes). **NÃO crie `cast/*.mjs` nem `elements/*.mjs`** e **NÃO leia arquivos internos do motor**.
 
