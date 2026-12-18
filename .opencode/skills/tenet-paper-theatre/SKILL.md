@@ -1,6 +1,6 @@
 ---
 name: tenet-paper-theatre
-description: Teatro de Papel TeneT (Paper Theatre PT-BR): motor 2D de animação em recorte de papel com catálogo vetorial reutilizável, 320 efeitos sonoros CC0 (sfx-kit/), suporte a cenários compostos no projeto, direção cinematográfica separada para 9:16 e 16:9, narração nativa em PT-BR via gen-tts (Gradium Phonon) com trilha dinâmica por cena e renderização frame-a-frame em MP4. Use para histórias originais, contos, fábulas ou vídeos educativos infantis em qualidade premium.
+description: Teatro de Papel TeneT (Paper Theatre PT-BR): motor 2D de animação em recorte de papel com catálogo vetorial reutilizável, 580 efeitos sonoros CC0 (sfx-kit/, incluindo UI, teclado, impactos e cartas do tenet-brag), suporte a cenários compostos no projeto, direção cinematográfica separada para 9:16 e 16:9, narração nativa em PT-BR via gen-tts (Gradium Phonon) com trilha dinâmica por cena e renderização frame-a-frame em MP4. Use para histórias originais, contos, fábulas ou vídeos educativos infantis em qualidade premium.
 blocked_writes: cast/*.mjs, elements/*.mjs
 blocked_raw_svg_in: sets/*.mjs
 blocked_internal_reads: tools/paper/, src/

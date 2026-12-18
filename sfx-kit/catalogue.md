@@ -461,3 +461,13 @@ Every sound in SFX Kit 1.0.0, one line each: its id (also its file name), length
 - `data-progress-long` 1.98 s, sync 0.008 s (meets the start of the action): A two-second progress fill. For: a progress bar filling.
 - `data-progress-short` 0.99 s, sync 0.007 s (meets the start of the action): A one-second progress fill: rising air with soft ticks filling in. For: a progress bar filling.
 - `data-tick` 0.02 s, sync 0.008 s (meets the moment it happens): A single soft, woody tick: one step of a number changing. For: a number stepping up or down.
+
+## Brag UI, Teclado, Impactos & Cartas (260 SFX CC0)
+
+Biblioteca adicional importada de `tenet-brag` (Kenney.nl CC0 + Keyboard Soundpack #1 CC0), disponível em `sfx-kit/sounds/brag-*` (total unificado: **580 efeitos sonoros CC0**). Veja detalhes e análise de risco HF em `sfx-kit/brag-sfx-analysis.md`.
+
+- **`sounds/brag-keyboard/`** (32 `.wav`): `keypress-001.wav` .. `keypress-032.wav` — digitação tecla por tecla com variação natural.
+- **`sounds/brag-interface/`** (`.ogg`): cliques precisos (`click_001–005`), `glitch_002/004`, `error_005–006`, `switch_*`, `drop_001–003`, `bong_001`, `select_008`.
+- **`sounds/brag-impact/`** (`.ogg`): impactos suaves/pesados (`impactSoft_*`), sinos ressonantes (`impactBell_heavy_*`), madeira, metal, vidro, `footstep_wood_*`.
+- **`sounds/brag-casino/`** (`.ogg`): deslize/encaixe de cartões (`card-slide-*`, `card-place-*`, `card-fan-*`), fichas e dados (`chip-*`, `chips-*`, `dice-*`).
+- **`sounds/brag-ui/`** (`.ogg`): cliques e alternadores limpos (`click1–5`, etc.).
